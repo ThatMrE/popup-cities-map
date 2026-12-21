@@ -1,638 +1,820 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Pop-up Cities & Zuzalu Ecosystem — Global Map</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css"/>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Pop-up Cities &amp; Zuzalu Ecosystem — Global Map</title>
+<meta name="description" content="Interactive map of pop-up cities and Zuzalu-ecosystem villages from 2023 to 2026. Filter live, upcoming, and past communities worldwide.">
+<meta name="author" content="Elliot Roth">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f5f6f8">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://popupcitiesmap.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pop-up Cities Map">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Pop-up Cities &amp; Zuzalu Ecosystem — Global Map">
+<meta property="og:description" content="Interactive map of pop-up cities and Zuzalu-ecosystem villages from 2023 to 2026. Filter live, upcoming, and past communities worldwide.">
+<meta property="og:url" content="https://popupcitiesmap.netlify.app/">
+<meta property="og:image" content="https://popupcitiesmap.netlify.app/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pop-up Cities and Zuzalu Ecosystem global map">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pop-up Cities &amp; Zuzalu Ecosystem — Global Map">
+<meta name="twitter:description" content="Interactive map of pop-up cities and Zuzalu-ecosystem villages from 2023 to 2026. Filter live, upcoming, and past communities worldwide.">
+<meta name="twitter:image" content="https://popupcitiesmap.netlify.app/og-image.png">
+<meta name="twitter:image:alt" content="Pop-up Cities and Zuzalu Ecosystem global map">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pop-up Cities & Zuzalu Ecosystem — Global Map",
+  "url": "https://popupcitiesmap.netlify.app/",
+  "description": "Interactive map of pop-up cities and Zuzalu-ecosystem villages from 2023 to 2026. Filter live, upcoming, and past communities worldwide.",
+  "applicationCategory": "ReferenceApplication",
+  "operatingSystem": "Web",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Elliot Roth" }
+}
+</script>
 <style>
+/* Text meets WCAG AA (4.5:1). Control borders meet 3:1. Marker fills stay bright; a dark ring carries the boundary. */
 :root {
   --void: #f5f6f8;
   --deep: #ffffff;
   --surface: #fafbfc;
   --panel: #f0f2f5;
-  --border: #dde1ea;
-  --border2: #c8cdd9;
-  --glow: #2a5bd7;
-  --live: #00994d;
-  --past: #7a8aa8;
-  --upcoming: #c97000;
-  --zuzalu: #7c3aed;
-  --edge: #0284c7;
-  --mu: #db2777;
-  --vitalia: #059669;
-  --zanzalu: #b45309;
-  --shanhai: #ea580c;
+  --line: #d8dee8;
+  --border-strong: #6a7386;
+  --brand: #2a5bd7;
+  --brand-ink: #1e40af;
+  --live: #087443;
+  --past: #55637c;
+  --upcoming: #8f4f00;
+  --zuzalu: #6d28d9;
+  --edge: #0369a1;
+  --mu: #be185d;
+  --vitalia: #0b6e49;
+  --zanzalu: #92400e;
+  --shanhai: #ae3b0c;
   --network: #0369a1;
   --other: #4b5a7a;
   --text: #1a2240;
-  --text-dim: #6b7a99;
-  --font: 'Outfit', sans-serif;
-  --mono: 'JetBrains Mono', monospace;
+  --text-dim: #5c6b88;
+  --font: "Outfit", "Inter", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --toolbar-h: 0px;
+  --shadow: 0 8px 28px rgba(16, 24, 48, 0.12);
 }
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; width: 100%; overflow: hidden; background: var(--void); color: var(--text); font-family: var(--font); }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--void);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.45;
+  overflow: hidden;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--brand-ink);
+  outline-offset: 2px;
+}
+::placeholder { color: var(--text-dim); opacity: 1; }
+::selection { background: rgba(42, 91, 215, 0.18); }
 
-#app { display: flex; height: 100%; width: 100%; position: relative; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 10000;
+  background: #fff;
+  color: var(--text);
+  border: 2px solid var(--brand-ink);
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip:focus { top: 12px; }
 
-/* ── SIDEBAR ── */
+#app {
+  display: flex;
+  height: 100%;
+  height: 100dvh;
+  width: 100%;
+  position: relative;
+}
+
 #sidebar {
-  width: 330px;
-  min-width: 260px;
+  width: 380px;
+  min-width: 300px;
   background: var(--deep);
-  border-right: 1px solid var(--border);
+  border-right: 1px solid var(--line);
   display: flex;
   flex-direction: column;
   z-index: 1000;
-  overflow: hidden;
+  min-height: 0;
   position: relative;
 }
 #sidebar::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--glow), var(--vitalia), var(--upcoming), transparent);
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand), var(--vitalia), var(--upcoming));
 }
 
 #header {
-  padding: 16px 16px 12px;
+  padding: 18px 16px 14px;
   background: var(--void);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--line);
 }
-#header h1 {
-  font-weight: 900;
-  font-size: 15px;
-  letter-spacing: -0.2px;
-  color: var(--glow);
-  line-height: 1.25;
+.header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+#page-title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--brand);
 }
-#header .sub {
+.sub {
+  margin: 6px 0 0;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
+  font-weight: 500;
   color: var(--text-dim);
-  margin-top: 3px;
-  letter-spacing: 1px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .stat-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 12px;
 }
 .stat {
+  margin: 0;
   font-family: var(--mono);
-  font-size: 9px;
-  padding: 2px 7px;
-  letter-spacing: 0.5px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  white-space: nowrap;
 }
-.stat-live { background: rgba(0,153,77,0.10); color: var(--live); border: 1px solid rgba(0,153,77,0.3); }
-.stat-up { background: rgba(201,112,0,0.10); color: var(--upcoming); border: 1px solid rgba(201,112,0,0.3); }
-.stat-past { background: rgba(122,138,168,0.10); color: var(--past); border: 1px solid rgba(122,138,168,0.3); }
+.stat-live { background: rgba(8, 116, 67, 0.10); color: var(--live); border-color: rgba(8, 116, 67, 0.45); }
+.stat-up { background: rgba(143, 79, 0, 0.10); color: var(--upcoming); border-color: rgba(143, 79, 0, 0.45); }
+.stat-past { background: rgba(85, 99, 124, 0.10); color: var(--past); border-color: rgba(85, 99, 124, 0.45); }
 
-/* Search */
-#search-wrap { padding: 10px 12px 8px; border-bottom: 1px solid var(--border); }
+#sidebar-close {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+}
+
+#search-wrap { padding: 12px 14px 10px; border-bottom: 1px solid var(--line); }
 #search {
   width: 100%;
   background: var(--panel);
-  border: 1px solid var(--border2);
+  border: 1px solid var(--border-strong);
   color: var(--text);
-  font-family: var(--mono);
-  font-size: 11px;
-  padding: 6px 10px;
-  outline: none;
-  transition: border-color 0.2s;
-  letter-spacing: 0.3px;
+  font-size: 16px;
+  padding: 10px 12px;
+  min-height: 44px;
 }
-#search:focus { border-color: var(--live); }
-#search::placeholder { color: var(--text-dim); }
+#search:focus-visible { border-color: var(--brand); }
 
-/* Status filters */
+#status-filters, #family-filters { border-bottom: 1px solid var(--line); }
 #status-filters {
   display: flex;
-  padding: 8px 12px 6px;
-  gap: 5px;
-  border-bottom: 1px solid var(--border);
+  gap: 6px;
+  padding: 10px 12px;
+  overflow-x: auto;
 }
-.sf {
-  flex: 1;
+.sf, .ff {
   font-family: var(--mono);
-  font-size: 9px;
-  padding: 4px 6px;
-  border: 1px solid var(--border2);
-  background: transparent;
-  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  letter-spacing: 0.7px;
   color: var(--text-dim);
-  transition: all 0.15s;
-  text-align: center;
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  padding: 8px 10px;
 }
-.sf:hover { color: var(--text); border-color: var(--glow); }
-.sf.active[data-s="all"] { background: rgba(42,91,215,0.12); color: var(--glow); border-color: var(--glow); }
-.sf.active[data-s="live"] { background: rgba(0,153,77,0.12); color: var(--live); border-color: var(--live); }
-.sf.active[data-s="upcoming"] { background: rgba(201,112,0,0.12); color: var(--upcoming); border-color: var(--upcoming); }
-.sf.active[data-s="past"] { background: rgba(122,138,168,0.12); color: var(--past); border-color: var(--past); }
+.sf { flex: 1 0 auto; min-height: 40px; text-align: center; }
+.ff { min-height: 32px; }
+.sf:hover, .ff:hover { color: var(--text); border-color: var(--brand); }
+.sf:focus-visible, .ff:focus-visible, .li-btn:focus-visible { outline-offset: -2px; }
+.sf.active[data-s="all"] { background: rgba(42, 91, 215, 0.10); color: var(--brand); border-color: var(--brand); }
+.sf.active[data-s="live"] { background: rgba(8, 116, 67, 0.10); color: var(--live); border-color: var(--live); }
+.sf.active[data-s="upcoming"] { background: rgba(143, 79, 0, 0.10); color: var(--upcoming); border-color: var(--upcoming); }
+.sf.active[data-s="past"] { background: rgba(85, 99, 124, 0.12); color: var(--past); border-color: var(--past); }
 
-/* Family filters */
 #family-filters {
-  padding: 7px 12px 8px;
-  border-bottom: 1px solid var(--border);
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 6px;
+  padding: 10px 12px 12px;
 }
-.ff {
-  font-family: var(--mono);
-  font-size: 8px;
-  padding: 2px 7px;
-  border: 1px solid var(--border);
+.ff.active[data-f="all"] { background: rgba(42, 91, 215, 0.10); color: var(--brand); border-color: var(--brand); }
+.ff.active[data-f="zuzalu"] { background: rgba(109, 40, 217, 0.10); color: var(--zuzalu); border-color: var(--zuzalu); }
+.ff.active[data-f="edge"] { background: rgba(3, 105, 161, 0.10); color: var(--edge); border-color: var(--edge); }
+.ff.active[data-f="mu"] { background: rgba(190, 24, 93, 0.10); color: var(--mu); border-color: var(--mu); }
+.ff.active[data-f="vitalia"] { background: rgba(11, 110, 73, 0.10); color: var(--vitalia); border-color: var(--vitalia); }
+.ff.active[data-f="zanzalu"] { background: rgba(146, 64, 14, 0.10); color: var(--zanzalu); border-color: var(--zanzalu); }
+.ff.active[data-f="shanhai"] { background: rgba(174, 59, 12, 0.10); color: var(--shanhai); border-color: var(--shanhai); }
+.ff.active[data-f="network"] { background: rgba(3, 105, 161, 0.10); color: var(--network); border-color: var(--network); }
+.ff.active[data-f="other"] { background: rgba(75, 90, 122, 0.10); color: var(--other); border-color: var(--other); }
+
+#list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.li-btn {
+  width: 100%;
+  text-align: left;
   background: transparent;
-  cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
-  color: var(--text-dim);
-  transition: all 0.15s;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-left: 4px solid var(--other);
+  padding: 12px 14px;
+  display: block;
 }
-.ff:hover { color: var(--text); }
-.ff.active { font-weight: 700; }
-.ff[data-f="all"].active { background: rgba(42,91,215,0.10); color: var(--glow); border-color: var(--glow); }
-.ff[data-f="zuzalu"].active { background: rgba(124,58,237,0.10); color: var(--zuzalu); border-color: var(--zuzalu); }
-.ff[data-f="edge"].active { background: rgba(2,132,199,0.10); color: var(--edge); border-color: var(--edge); }
-.ff[data-f="mu"].active { background: rgba(219,39,119,0.10); color: var(--mu); border-color: var(--mu); }
-.ff[data-f="vitalia"].active { background: rgba(5,150,105,0.10); color: var(--vitalia); border-color: var(--vitalia); }
-.ff[data-f="zanzalu"].active { background: rgba(180,83,9,0.10); color: var(--zanzalu); border-color: var(--zanzalu); }
-.ff[data-f="shanhai"].active { background: rgba(234,88,12,0.10); color: var(--shanhai); border-color: var(--shanhai); }
-.ff[data-f="network"].active { background: rgba(3,105,161,0.10); color: var(--network); border-color: var(--network); }
-.ff[data-f="other"].active { background: rgba(75,90,122,0.10); color: var(--other); border-color: var(--other); }
-
-/* List */
-#list { flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
-#list::-webkit-scrollbar { width: 3px; }
-#list::-webkit-scrollbar-thumb { background: var(--border2); }
-
-.li {
-  padding: 11px 12px;
-  border-bottom: 1px solid var(--border);
-  cursor: pointer;
-  transition: background 0.1s;
-  position: relative;
-}
-.li:hover { background: var(--panel); }
-.li.active { background: var(--panel); border-left: 2px solid var(--live); }
-.li-name { font-weight: 700; font-size: 13px; color: var(--text); line-height: 1.3; }
-.li-loc { font-family: var(--mono); font-size: 9px; color: var(--text-dim); margin-top: 2px; }
-.li-bottom { display: flex; gap: 5px; align-items: center; margin-top: 5px; flex-wrap: wrap; }
-.li-status {
+.li-btn.ink-zuzalu { border-left-color: var(--zuzalu); }
+.li-btn.ink-edge { border-left-color: var(--edge); }
+.li-btn.ink-mu { border-left-color: var(--mu); }
+.li-btn.ink-vitalia { border-left-color: var(--vitalia); }
+.li-btn.ink-zanzalu { border-left-color: var(--zanzalu); }
+.li-btn.ink-shanhai { border-left-color: var(--shanhai); }
+.li-btn.ink-network { border-left-color: var(--network); }
+.li-btn.ink-other { border-left-color: var(--other); }
+.li-btn:hover, .li-btn.active { background: var(--panel); }
+.li-name { font-weight: 700; font-size: 15px; line-height: 1.3; color: var(--text); }
+.li-loc { font-family: var(--mono); font-size: 12px; color: var(--text-dim); margin-top: 3px; }
+.li-bottom { display: flex; gap: 6px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.li-status, .pop-tag, .chip {
   font-family: var(--mono);
-  font-size: 8px;
-  padding: 1px 5px;
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
+  font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid transparent;
 }
-.s-live { background: rgba(0,153,77,0.12); color: var(--live); border: 1px solid rgba(0,153,77,0.35); }
-.s-upcoming { background: rgba(201,112,0,0.12); color: var(--upcoming); border: 1px solid rgba(201,112,0,0.35); }
-.s-past { color: var(--past); border: 1px solid rgba(122,138,168,0.3); }
-.li-dates { font-family: var(--mono); font-size: 8px; color: var(--text-dim); }
+.li-dates { font-family: var(--mono); font-size: 12px; color: var(--text-dim); }
+.s-live { background: rgba(8, 116, 67, 0.10); color: var(--live); border-color: rgba(8, 116, 67, 0.45); }
+.s-upcoming { background: rgba(143, 79, 0, 0.10); color: var(--upcoming); border-color: rgba(143, 79, 0, 0.45); }
+.s-past { background: rgba(85, 99, 124, 0.10); color: var(--past); border-color: rgba(85, 99, 124, 0.45); }
+.chip-zuzalu { color: var(--zuzalu); background: rgba(109, 40, 217, 0.10); border-color: rgba(109, 40, 217, 0.5); }
+.chip-edge, .chip-network { color: var(--edge); background: rgba(3, 105, 161, 0.10); border-color: rgba(3, 105, 161, 0.5); }
+.chip-mu { color: var(--mu); background: rgba(190, 24, 93, 0.10); border-color: rgba(190, 24, 93, 0.5); }
+.chip-vitalia { color: var(--vitalia); background: rgba(11, 110, 73, 0.10); border-color: rgba(11, 110, 73, 0.5); }
+.chip-zanzalu { color: var(--zanzalu); background: rgba(146, 64, 14, 0.10); border-color: rgba(146, 64, 14, 0.5); }
+.chip-shanhai { color: var(--shanhai); background: rgba(174, 59, 12, 0.10); border-color: rgba(174, 59, 12, 0.5); }
+.chip-other { color: var(--other); background: rgba(75, 90, 122, 0.10); border-color: rgba(75, 90, 122, 0.5); }
+.empty { padding: 28px 16px; color: var(--text-dim); font-size: 15px; }
 
-/* Footer */
 #footer {
-  padding: 8px 12px;
-  border-top: 1px solid var(--border);
-  font-family: var(--mono);
-  font-size: 8px;
-  color: var(--text-dim);
-  letter-spacing: 0.3px;
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--deep);
 }
+.sources {
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+#submit-btn {
+  width: 100%;
+  min-height: 44px;
+  background: var(--brand);
+  color: #fff;
+  border: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 10px 12px;
+}
+#submit-btn:hover { background: #1a4bbf; }
+#submit-btn:disabled { background: #5c6b88; cursor: not-allowed; }
 
-/* MAP */
-#map-wrap { flex: 1; position: relative; }
-#map { height: 100%; width: 100%; }
-
-/* Count pill */
+#map-wrap { flex: 1; position: relative; min-width: 0; }
+#map { height: 100%; width: 100%; background: #e8eaf0; }
+#map-toolbar { display: none; }
 #count-pill {
   position: absolute;
-  top: 12px;
+  top: 14px;
   right: 14px;
   z-index: 900;
-  background: var(--deep);
-  border: 1px solid var(--border2);
+  background: #fff;
+  border: 1px solid #7d8699;
+  color: var(--text);
   font-family: var(--mono);
-  font-size: 9px;
-  padding: 5px 10px;
-  color: var(--text-dim);
-  letter-spacing: 0.5px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 12px;
+  box-shadow: 0 1px 4px rgba(16, 24, 48, 0.08);
+}
+#scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1500;
+  border: 0;
+  padding: 0;
+  background: rgba(16, 24, 48, 0.46);
+  cursor: pointer;
+}
+#scrim[hidden] { display: none !important; }
+
+.noscript {
+  position: absolute;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #fff;
+  color: var(--text);
+  text-align: center;
+  font-size: 16px;
 }
 
-/* POPUP */
 .cpop .leaflet-popup-content-wrapper {
-  background: var(--surface);
-  border: 1px solid var(--border2);
+  background: #fff;
+  border: 1px solid var(--border-strong);
   border-radius: 0;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.12), 0 1px 4px rgba(0,0,0,0.08);
+  box-shadow: var(--shadow);
   color: var(--text);
   font-family: var(--font);
-  min-width: 260px;
-  max-width: 320px;
 }
-.cpop .leaflet-popup-tip { background: var(--surface); }
-.cpop .leaflet-popup-close-button { color: var(--text-dim); top: 8px; right: 8px; font-size: 16px; }
-
-.pop-name { font-weight: 900; font-size: 16px; line-height: 1.2; margin-bottom: 2px; }
-.pop-loc { font-family: var(--mono); font-size: 10px; color: var(--text-dim); margin-bottom: 6px; }
-.pop-dates { font-family: var(--mono); font-size: 9px; color: var(--upcoming); margin-bottom: 7px; letter-spacing: 0.3px; }
-.pop-desc { font-size: 11px; color: var(--text); line-height: 1.6; margin-bottom: 8px; }
-.pop-meta { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-.pop-pax { font-family: var(--mono); font-size: 9px; color: var(--text-dim); }
-.pop-link { font-family: var(--mono); font-size: 9px; color: var(--edge); text-decoration: none; border-bottom: 1px solid transparent; }
-.pop-link:hover { border-bottom-color: var(--edge); }
-.pop-tag {
+.cpop .leaflet-popup-tip { background: #fff; border: 1px solid var(--border-strong); }
+.cpop .leaflet-popup-content {
+  margin: 14px 16px 16px;
+  min-width: 220px;
+  max-height: min(52vh, 380px);
+  overflow-y: auto;
+}
+.cpop .leaflet-popup-close-button {
+  color: var(--text) !important;
+  width: 32px !important;
+  height: 32px !important;
+  font-size: 20px !important;
+  line-height: 32px !important;
+  padding: 0 !important;
+  top: 6px !important;
+  right: 6px !important;
+}
+.pop-kicker {
   font-family: var(--mono);
-  font-size: 8px;
-  padding: 1px 5px;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
+  font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 28px 4px 0;
 }
+.pop-name { font-weight: 800; font-size: 1.2rem; line-height: 1.25; margin: 0 28px 6px 0; color: var(--text); }
+.pop-loc, .pop-dates { margin: 0 0 6px; font-family: var(--mono); font-size: 13px; }
+.pop-loc { color: var(--text-dim); }
+.pop-dates { color: var(--upcoming); }
+.pop-desc { margin: 0 0 10px; font-size: 15px; line-height: 1.55; color: var(--text); }
+.pop-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pop-link { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--edge); text-decoration: underline; text-underline-offset: 2px; }
+.tag-theme { color: var(--brand); background: rgba(42, 91, 215, 0.08); border-color: rgba(42, 91, 215, 0.35); }
 
-/* Leaflet overrides */
-.leaflet-container { background: #e8eaf0; }
-.leaflet-control-zoom a { background: var(--deep); color: var(--text); border-color: var(--border2); font-size: 13px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
-.leaflet-control-zoom a:hover { background: var(--panel); }
-.leaflet-control-attribution { background: rgba(255,255,255,0.85) !important; color: var(--text-dim) !important; font-family: var(--mono) !important; font-size: 8px !important; }
-.leaflet-control-attribution a { color: var(--glow) !important; }
-
-/* Clusters */
+.leaflet-container { font-family: var(--font); background: #e8eaf0; }
+.leaflet-control-zoom a {
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  color: var(--text);
+  background: #fff;
+  border-color: var(--border-strong);
+}
+.leaflet-control-zoom a:hover { background: var(--panel); color: var(--text); }
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: var(--text-dim) !important;
+  font-family: var(--mono) !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  max-width: min(70vw, 420px);
+}
+.leaflet-control-attribution a { color: var(--brand-ink) !important; text-decoration: underline; }
 .mc-outer {
-  background: rgba(42,91,215,0.10) !important;
-  border: 1.5px solid rgba(42,91,215,0.4) !important;
+  background: #e7eefc !important;
+  border: 2px solid var(--brand-ink) !important;
   border-radius: 50% !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
 }
 .mc-inner {
-  color: var(--glow);
+  color: var(--brand-ink);
   font-family: var(--mono);
   font-weight: 700;
-  font-size: 11px;
+  font-size: 13px;
+  line-height: 1;
 }
 
-/* Mobile */
-#mob-toggle {
-  display: none;
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 2000;
-  background: var(--surface);
-  border: 1px solid var(--live);
-  color: var(--live);
-  font-family: var(--mono);
-  font-size: 11px;
-  padding: 5px 10px;
-  cursor: pointer;
-}
-
-@media (max-width: 700px) {
-  #sidebar { position: absolute; left: -340px; height: 100%; transition: left 0.3s; z-index: 2000; }
-  #sidebar.open { left: 0; }
-  #mob-toggle { display: block; }
-}
-/* ── SUBMIT BUTTON ── */
-#submit-btn {
-  width: 100%;
-  background: var(--glow);
-  color: #fff;
-  border: none;
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  padding: 8px 12px;
-  cursor: pointer;
-  transition: background 0.15s, transform 0.1s;
-}
-#submit-btn:hover { background: #1a4bbf; transform: translateY(-1px); }
-#submit-btn:active { transform: translateY(0); }
-
-/* ── MODAL OVERLAY ── */
 #modal-overlay {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(20,30,60,0.45);
-  backdrop-filter: blur(3px);
+  background: rgba(16, 24, 48, 0.5);
   z-index: 9000;
   align-items: center;
   justify-content: center;
   padding: 16px;
 }
 #modal-overlay.open { display: flex; }
-
 #modal {
   background: #fff;
-  border: 1px solid var(--border);
-  box-shadow: 0 20px 60px rgba(0,0,0,0.18), 0 4px 16px rgba(0,0,0,0.08);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 20px 60px rgba(16, 24, 48, 0.22);
   width: 100%;
-  max-width: 620px;
-  max-height: 90vh;
+  max-width: 640px;
+  max-height: min(90vh, 900px);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: modalIn 0.2s ease;
 }
-@keyframes modalIn {
-  from { opacity: 0; transform: translateY(12px) scale(0.98); }
-  to   { opacity: 1; transform: translateY(0) scale(1); }
-}
-
 #modal-header {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  padding: 18px 20px 14px;
-  border-bottom: 1px solid var(--border);
-  background: var(--void);
-  flex-shrink: 0;
-}
-#modal-title {
-  font-weight: 900;
-  font-size: 16px;
-  color: var(--glow);
-  letter-spacing: -0.2px;
-}
-#modal-sub {
-  font-family: var(--mono);
-  font-size: 9px;
-  color: var(--text-dim);
-  margin-top: 3px;
-  letter-spacing: 0.3px;
-}
-#modal-close {
-  background: none;
-  border: none;
-  font-size: 18px;
-  color: var(--text-dim);
-  cursor: pointer;
-  padding: 0 0 0 12px;
-  line-height: 1;
-  flex-shrink: 0;
-}
-#modal-close:hover { color: var(--text); }
-
-#modal-body {
-  overflow-y: auto;
-  padding: 20px;
-  flex: 1;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
-}
-
-/* ── FORM FIELDS ── */
-.form-row {
-  margin-bottom: 13px;
-  display: flex;
   gap: 12px;
-  align-items: flex-end;
+  padding: 16px 16px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--void);
 }
+#modal-title { margin: 0; font-weight: 800; font-size: 1.25rem; color: var(--brand); letter-spacing: -0.02em; }
+#modal-sub { margin: 4px 0 0; font-size: 14px; color: var(--text-dim); line-height: 1.45; }
+#modal-close {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+#modal-body { overflow-y: auto; padding: 16px; flex: 1; }
+.form-row { margin-bottom: 14px; display: flex; gap: 12px; align-items: flex-end; }
 .form-row.two-col .field { flex: 1; min-width: 0; }
-.field { display: flex; flex-direction: column; gap: 4px; width: 100%; }
-
-label {
-  font-family: var(--mono);
-  font-size: 9px;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
-  color: var(--text-dim);
-  font-weight: 700;
-}
+.field { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+label { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-dim); }
 .req { color: var(--mu); }
-.hint {
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--past);
-  font-size: 8.5px;
-}
-
+.hint { font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--text-dim); }
 #submit-form input[type="text"],
 #submit-form input[type="number"],
 #submit-form input[type="url"],
 #submit-form input[type="email"],
+#submit-form input[type="search"],
 #submit-form select,
 #submit-form textarea {
   width: 100%;
   background: var(--void);
-  border: 1px solid var(--border2);
+  border: 1px solid var(--border-strong);
   color: var(--text);
-  font-family: var(--font);
-  font-size: 13px;
-  padding: 7px 10px;
-  outline: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
-  -webkit-appearance: none;
+  font-size: 16px;
+  padding: 10px 12px;
+  min-height: 44px;
   border-radius: 0;
 }
-#submit-form input:focus,
-#submit-form select:focus,
-#submit-form textarea:focus {
-  border-color: var(--glow);
-  box-shadow: 0 0 0 3px rgba(42,91,215,0.1);
-}
-#submit-form input::placeholder,
-#submit-form textarea::placeholder { color: #b0bbd0; font-size: 12px; }
-#submit-form textarea { resize: vertical; min-height: 72px; }
-#submit-form select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b7a99'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px; }
-
-/* Geo button */
-#geo-btn {
-  background: var(--panel);
-  border: 1px solid var(--border2);
-  color: var(--glow);
-  font-family: var(--mono);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  padding: 6px 12px;
+#submit-form textarea { min-height: 96px; resize: vertical; }
+#submit-form select {
   cursor: pointer;
-  text-transform: uppercase;
-  transition: all 0.15s;
-  white-space: nowrap;
-  flex-shrink: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231a2240' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  appearance: none;
 }
-#geo-btn:hover { background: rgba(42,91,215,0.08); border-color: var(--glow); }
-#geo-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-#geo-status {
+#geo-btn {
+  min-height: 44px;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  color: var(--brand-ink);
   font-family: var(--mono);
-  font-size: 9px;
-  padding: 0 4px;
-  transition: color 0.2s;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 8px 12px;
 }
-
-/* Actions */
+#geo-btn:hover { border-color: var(--brand); }
+#geo-btn:disabled { color: var(--text-dim); cursor: not-allowed; }
+#geo-status { font-family: var(--mono); font-size: 13px; color: var(--text-dim); }
 #form-actions {
   display: flex;
   gap: 8px;
   justify-content: flex-end;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  margin-top: 6px;
   flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
 }
-.btn-primary {
-  background: var(--glow);
-  color: #fff;
-  border: none;
+.btn-primary, .btn-secondary, .btn-preview {
+  min-height: 44px;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 9px 18px;
-  cursor: pointer;
-  transition: background 0.15s;
+  padding: 10px 14px;
 }
+.btn-primary { background: var(--brand); color: #fff; border: 0; }
 .btn-primary:hover { background: #1a4bbf; }
-.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-.btn-secondary {
-  background: transparent;
-  color: var(--text-dim);
-  border: 1px solid var(--border2);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  padding: 9px 14px;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.btn-secondary:hover { color: var(--text); border-color: var(--text-dim); }
-.btn-preview {
-  background: transparent;
-  color: var(--vitalia);
-  border: 1px solid var(--vitalia);
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  padding: 9px 14px;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.btn-preview:hover { background: rgba(5,150,105,0.08); }
-
-/* Success state */
-#form-success { text-align: center; padding: 30px 20px; }
+.btn-primary:disabled { background: #5c6b88; cursor: not-allowed; }
+.btn-secondary { background: #fff; color: var(--text); border: 1px solid var(--border-strong); }
+.btn-secondary:hover { border-color: var(--text); }
+.btn-preview { background: #fff; color: var(--vitalia); border: 1px solid var(--vitalia); }
+.btn-preview:hover { background: rgba(11, 110, 73, 0.08); }
+#form-success { text-align: center; padding: 28px 12px; }
 #success-icon {
-  width: 56px; height: 56px;
-  background: rgba(5,150,105,0.12);
-  border: 2px solid var(--vitalia);
-  color: var(--vitalia);
-  font-size: 26px;
+  width: 56px; height: 56px; margin: 0 auto 14px;
   display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 16px;
-  border-radius: 50%;
+  border: 2px solid var(--vitalia); border-radius: 50%;
+  color: var(--vitalia); font-size: 26px; font-weight: 700;
+  background: rgba(11, 110, 73, 0.10);
 }
-#success-title { font-weight: 900; font-size: 20px; color: var(--text); margin-bottom: 8px; }
-#success-body { font-size: 13px; color: var(--text-dim); line-height: 1.6; max-width: 360px; margin: 0 auto; }
+#success-title { margin: 0 0 8px; font-size: 1.4rem; font-weight: 800; }
+#success-body { margin: 0 auto; max-width: 40ch; color: var(--text-dim); font-size: 15px; line-height: 1.55; }
 
-/* preview pin pulse ring */
+@media (max-width: 760px) {
+  :root { --toolbar-h: calc(108px + env(safe-area-inset-top)); }
+  #sidebar {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: min(100%, 440px);
+    min-width: 0;
+    height: 100%;
+    transform: translateX(-105%);
+    z-index: 2000;
+    box-shadow: none;
+  }
+  #sidebar.open { transform: translateX(0); box-shadow: 8px 0 28px rgba(16, 24, 48, 0.2); }
+  #sidebar-close { display: inline-flex; align-items: center; justify-content: center; }
+  #header { padding: 12px 12px 10px; }
+  #page-title { font-size: 1.15rem; }
+  .sub { letter-spacing: 0.03em; }
+  .stat-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 8px; }
+  .stat { flex: 1 0 auto; text-align: center; padding: 6px 8px; }
+  .sf { min-height: 44px; }
+  #family-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .ff { flex: 0 0 auto; min-height: 40px; }
+  #map-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 1600;
+    padding: calc(8px + env(safe-area-inset-top)) 10px 8px;
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid #7d8699;
+  }
+  .toolbar-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  #toolbar-title-slot { flex: 1; min-width: 0; overflow: hidden; }
+  #toolbar-title-slot #page-title {
+    display: block;
+    max-width: 100%;
+    font-size: 1rem;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #mob-toggle { display: inline-flex; }
+  #toolbar-stats {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    align-items: center;
+  }
+  #t-shown { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  #count-pill { display: none; }
+  .leaflet-top.leaflet-left { top: auto; bottom: 96px; left: auto; right: 10px; }
+  .leaflet-control-zoom a { width: 40px; height: 40px; line-height: 40px; }
+  #app.drawer-open { --toolbar-h: 0px; }
+  #app.drawer-open #map-toolbar { display: none; }
+  #app.drawer-open .leaflet-top.leaflet-left { top: auto; bottom: 96px; }
+}
+#mob-toggle {
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--brand);
+  color: #fff;
+  border: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#mob-toggle:hover { background: #1a4bbf; }
+@media (min-width: 761px) {
+  #mob-toggle { display: none; }
+}
+.hamburger {
+  width: 14px; height: 10px;
+  background:
+    linear-gradient(#fff, #fff) 0 0 / 100% 2px,
+    linear-gradient(#fff, #fff) 0 4px / 100% 2px,
+    linear-gradient(#fff, #fff) 0 8px / 100% 2px;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 640px) {
+  #modal-overlay { padding: 0; align-items: stretch; }
+  #modal { max-width: none; max-height: none; height: 100%; border: 0; }
+  .form-row.two-col, #form-actions { flex-direction: column; align-items: stretch; }
+  #form-actions button, #geo-btn { width: 100%; }
+}
+@media (max-height: 520px) {
+  #sidebar { overflow-y: auto; }
+  #list { flex: none; overflow: visible; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #sidebar { transition: transform 0.22s ease; }
+  #modal { animation: modalIn 0.2s ease; }
+  .preview-marker { animation: previewPulse 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 @keyframes previewPulse {
-  0%   { transform: scale(1); opacity: 0.9; }
-  50%  { transform: scale(1.4); opacity: 0.4; }
-  100% { transform: scale(1); opacity: 0.9; }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
 }
-.preview-marker { animation: previewPulse 1.8s ease-in-out infinite; }
-
-@media (max-width: 560px) {
-  .form-row.two-col { flex-direction: column; }
-  #form-actions { flex-direction: column; }
-  #form-actions button { width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  .sf, .ff, .stat, .li-status, .chip, .pop-tag, #submit-btn, .btn-primary, .btn-preview {
+    border: 1px solid ButtonText;
+    forced-color-adjust: none;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+  .sf.active, .ff.active, .li-btn.active { outline: 2px solid Highlight; }
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#list" id="skip-list">Skip to city list</a>
+<a class="skip" href="#map">Skip to map</a>
 <div id="app">
-<div id="sidebar">
+<aside id="sidebar" aria-label="Pop-up cities">
   <div id="header">
-    <h1>Pop-up Cities &amp; Zuzalu Ecosystem</h1>
-    <div class="sub">Global Network State Pop-up Villages · 2023–2026</div>
-    <div class="stat-row">
-      <div class="stat stat-live" id="s-live">● LIVE</div>
-      <div class="stat stat-up" id="s-up">◆ UPCOMING</div>
-      <div class="stat stat-past" id="s-past">○ PAST</div>
+    <div class="header-top">
+      <div id="sidebar-title-slot"><h1 id="page-title">Pop-up Cities &amp; Zuzalu Ecosystem</h1></div>
+      <button type="button" id="sidebar-close" aria-label="Close city list">×</button>
+    </div>
+    <p class="sub">Global network state pop-up villages<br>2023–2026</p>
+    <div class="stat-row" role="group" aria-label="City counts">
+      <p class="stat stat-live"><span aria-hidden="true">● </span><span id="s-live">Live</span></p>
+      <p class="stat stat-up"><span aria-hidden="true">◆ </span><span id="s-up">Upcoming</span></p>
+      <p class="stat stat-past"><span aria-hidden="true">○ </span><span id="s-past">Past</span></p>
     </div>
   </div>
-
   <div id="search-wrap">
-    <input id="search" type="text" placeholder="Search city, country, theme…"/>
+    <label for="search" class="visually-hidden">Search by city, country, or theme</label>
+    <input id="search" type="search" placeholder="Search city, country, theme…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="list">
   </div>
-
-  <div id="status-filters">
-    <button class="sf active" data-s="all">All</button>
-    <button class="sf" data-s="live">Live</button>
-    <button class="sf" data-s="upcoming">Upcoming</button>
-    <button class="sf" data-s="past">Past</button>
+  <div id="status-filters" role="group" aria-label="Filter by status">
+    <button type="button" class="sf active" data-s="all" aria-pressed="true">All</button>
+    <button type="button" class="sf" data-s="live" aria-pressed="false">Live</button>
+    <button type="button" class="sf" data-s="upcoming" aria-pressed="false">Upcoming</button>
+    <button type="button" class="sf" data-s="past" aria-pressed="false">Past</button>
   </div>
-
-  <div id="family-filters">
-    <button class="ff active" data-f="all">All Networks</button>
-    <button class="ff" data-f="zuzalu">Zuzalu</button>
-    <button class="ff" data-f="edge">Edge City</button>
-    <button class="ff" data-f="mu">The Mu</button>
-    <button class="ff" data-f="vitalia">Vitalia</button>
-    <button class="ff" data-f="zanzalu">Zanzalu</button>
-    <button class="ff" data-f="shanhai">ShanHaiWoo</button>
-    <button class="ff" data-f="network">Network School</button>
-    <button class="ff" data-f="other">Other</button>
+  <div id="family-filters" role="group" aria-label="Filter by network">
+    <button type="button" class="ff active" data-f="all" aria-pressed="true">All networks</button>
+    <button type="button" class="ff" data-f="zuzalu" aria-pressed="false">Zuzalu</button>
+    <button type="button" class="ff" data-f="edge" aria-pressed="false">Edge City</button>
+    <button type="button" class="ff" data-f="mu" aria-pressed="false">The Mu</button>
+    <button type="button" class="ff" data-f="vitalia" aria-pressed="false">Vitalia</button>
+    <button type="button" class="ff" data-f="zanzalu" aria-pressed="false">Zanzalu</button>
+    <button type="button" class="ff" data-f="shanhai" aria-pressed="false">ShanHaiWoo</button>
+    <button type="button" class="ff" data-f="network" aria-pressed="false">Network School</button>
+    <button type="button" class="ff" data-f="other" aria-pressed="false">Other</button>
   </div>
-
-  <div id="list"></div>
-  <div id="footer">
-    <div style="margin-bottom:8px;">Sources: xyz.city · edgecity.live · zuzalu.city · thouartofficial.com · 2023–2026</div>
-    <button id="submit-btn" onclick="openModal()">+ Submit a Pop-up City</button>
+  <ul id="list" tabindex="-1" aria-label="Matching pop-up cities"></ul>
+  <footer id="footer">
+    <p class="sources">Sources: xyz.city · edgecity.live · zuzalu.city · thouartofficial.com · 2023–2026</p>
+    <button type="button" id="submit-btn">Submit a pop-up city</button>
+  </footer>
+</aside>
+<button type="button" id="scrim" hidden aria-label="Close city list"></button>
+<main id="map-wrap">
+  <div id="map-toolbar">
+    <div class="toolbar-main">
+      <div id="toolbar-title-slot"></div>
+      <button type="button" id="mob-toggle" aria-expanded="false" aria-controls="sidebar">
+        <span class="hamburger" aria-hidden="true"></span>
+        <span>List</span>
+      </button>
+    </div>
+    <div id="toolbar-stats" aria-label="City counts">
+      <span id="t-shown">Loading</span>
+      <span class="stat stat-live"><span aria-hidden="true">● </span><span id="t-live">Live</span></span>
+      <span class="stat stat-up"><span aria-hidden="true">◆ </span><span id="t-up">Upcoming</span></span>
+      <span class="stat stat-past"><span aria-hidden="true">○ </span><span id="t-past">Past</span></span>
+    </div>
   </div>
-</div>
-
-<div id="map-wrap">
-  <button id="mob-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ LIST</button>
-  <div id="count-pill">— events</div>
+  <div id="count-pill" aria-live="polite">Loading map…</div>
+  <p id="map-help" class="visually-hidden">When the map is focused, use the arrow keys to pan and plus or minus to zoom. Choose a marker to open its pop-up.</p>
   <div id="map"></div>
-</div>
+  <noscript>
+    <div class="noscript">
+      <p><strong>Pop-up Cities &amp; Zuzalu Ecosystem</strong> needs JavaScript to show the interactive map.</p>
+    </div>
+  </noscript>
+</main>
 </div>
 
-<!-- ── SUBMISSION MODAL ── -->
-<div id="modal-overlay" onclick="if(event.target===this)closeModal()">
-  <div id="modal">
+<div id="modal-overlay">
+  <div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-sub">
     <div id="modal-header">
       <div>
-        <div id="modal-title">Submit a Pop-up City</div>
-        <div id="modal-sub">Additions preview immediately on the map. We'll verify &amp; merge into the dataset.</div>
+        <h2 id="modal-title">Submit a pop-up city</h2>
+        <p id="modal-sub">Additions preview immediately on the map. We'll verify and merge them into the dataset.</p>
       </div>
-      <button id="modal-close" onclick="closeModal()">✕</button>
+      <button type="button" id="modal-close" aria-label="Close dialog">×</button>
     </div>
     <div id="modal-body">
       <form id="submit-form" name="popup-city-submission" netlify netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="popup-city-submission"/>
-        <p style="display:none"><input name="bot-field"/></p>
-
+        <input type="hidden" name="form-name" value="popup-city-submission">
+        <p style="display:none"><label>Don’t fill this out <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="form-row two-col">
           <div class="field">
-            <label>Name <span class="req">*</span></label>
-            <input type="text" name="name" id="f-name" placeholder="Edge City Lanna" required/>
+            <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" name="name" id="f-name" placeholder="Edge City Lanna" required autocomplete="off">
           </div>
           <div class="field">
-            <label>Network / Family <span class="req">*</span></label>
+            <label for="f-family">Network / family <span class="req" aria-hidden="true">*</span></label>
             <select name="family" id="f-family" required>
-              <option value="">— select —</option>
+              <option value="">Select</option>
               <option value="zuzalu">Zuzalu Ecosystem</option>
               <option value="edge">Edge City</option>
               <option value="mu">The Mu</option>
@@ -644,94 +826,84 @@ label {
             </select>
           </div>
         </div>
-
         <div class="form-row two-col">
           <div class="field">
-            <label>City <span class="req">*</span></label>
-            <input type="text" name="city" id="f-city" placeholder="Chiang Mai" required/>
+            <label for="f-city">City <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" name="city" id="f-city" placeholder="Chiang Mai" required autocomplete="address-level2">
           </div>
           <div class="field">
-            <label>Country <span class="req">*</span></label>
-            <input type="text" name="country" id="f-country" placeholder="Thailand" required/>
+            <label for="f-country">Country <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" name="country" id="f-country" placeholder="Thailand" required autocomplete="country-name">
           </div>
         </div>
-
         <div class="form-row">
-          <button type="button" id="geo-btn" onclick="geocode()">⌖ Auto-detect coordinates from city &amp; country</button>
-          <span id="geo-status"></span>
+          <button type="button" id="geo-btn">Detect coordinates from city and country</button>
+          <span id="geo-status" role="status"></span>
         </div>
-
         <div class="form-row two-col">
           <div class="field">
-            <label>Latitude <span class="req">*</span></label>
-            <input type="number" name="lat" id="f-lat" placeholder="18.7061" step="any" required/>
+            <label for="f-lat">Latitude <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" name="lat" id="f-lat" placeholder="18.7061" step="any" min="-90" max="90" required inputmode="decimal">
           </div>
           <div class="field">
-            <label>Longitude <span class="req">*</span></label>
-            <input type="number" name="lng" id="f-lng" placeholder="98.9817" step="any" required/>
+            <label for="f-lng">Longitude <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" name="lng" id="f-lng" placeholder="98.9817" step="any" min="-180" max="180" required inputmode="decimal">
           </div>
         </div>
-
         <div class="form-row two-col">
           <div class="field">
-            <label>Status <span class="req">*</span></label>
+            <label for="f-status">Status <span class="req" aria-hidden="true">*</span></label>
             <select name="status" id="f-status" required>
-              <option value="">— select —</option>
+              <option value="">Select</option>
               <option value="upcoming">Upcoming</option>
-              <option value="live">Live / Ongoing</option>
+              <option value="live">Live / ongoing</option>
               <option value="past">Past</option>
             </select>
           </div>
           <div class="field">
-            <label>Participants <span class="hint">estimate</span></label>
-            <input type="text" name="pax" id="f-pax" placeholder="100–500"/>
+            <label for="f-pax">Participants <span class="hint">estimate</span></label>
+            <input type="text" name="pax" id="f-pax" placeholder="100–500" autocomplete="off">
           </div>
         </div>
-
         <div class="form-row">
           <div class="field">
-            <label>Dates</label>
-            <input type="text" name="dates" id="f-dates" placeholder="Jun 2 – Jun 29, 2025"/>
+            <label for="f-dates">Dates</label>
+            <input type="text" name="dates" id="f-dates" placeholder="Jun 2 – Jun 29, 2025" autocomplete="off">
           </div>
         </div>
-
         <div class="form-row">
           <div class="field">
-            <label>Themes <span class="hint">comma-separated</span></label>
-            <input type="text" name="themes" id="f-themes" placeholder="AI, longevity, governance, crypto"/>
+            <label for="f-themes">Themes <span class="hint">comma-separated</span></label>
+            <input type="text" name="themes" id="f-themes" placeholder="AI, longevity, governance, crypto" autocomplete="off">
           </div>
         </div>
-
         <div class="form-row">
           <div class="field">
-            <label>Description <span class="req">*</span></label>
-            <textarea name="desc" id="f-desc" rows="3" placeholder="1–3 sentences about the pop-up, its focus, and what makes it distinct." required></textarea>
+            <label for="f-desc">Description <span class="req" aria-hidden="true">*</span></label>
+            <textarea name="desc" id="f-desc" rows="3" placeholder="One to three sentences about the pop-up, its focus, and what makes it distinct." required></textarea>
           </div>
         </div>
-
         <div class="form-row two-col">
           <div class="field">
-            <label>Website URL</label>
-            <input type="url" name="url" id="f-url" placeholder="https://edgecity.live"/>
+            <label for="f-url">Website URL</label>
+            <input type="url" name="url" id="f-url" placeholder="https://edgecity.live" autocomplete="url">
           </div>
           <div class="field">
-            <label>Your email <span class="hint">optional</span></label>
-            <input type="email" name="email" id="f-email" placeholder="you@example.com"/>
+            <label for="f-email">Your email <span class="hint">optional</span></label>
+            <input type="email" name="email" id="f-email" placeholder="you@example.com" autocomplete="email">
           </div>
         </div>
-
         <div id="form-actions">
-          <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
-          <button type="button" class="btn-preview" onclick="previewPin()">⊕ Preview on map</button>
-          <button type="submit" class="btn-primary" id="btn-submit">Submit for review →</button>
+          <button type="button" class="btn-secondary" id="btn-cancel">Cancel</button>
+          <button type="button" class="btn-preview" id="btn-preview">Preview on map</button>
+          <button type="submit" class="btn-primary" id="btn-submit">Submit for review</button>
         </div>
       </form>
-
-      <div id="form-success" style="display:none">
-        <div id="success-icon">✓</div>
-        <div id="success-title">Submitted!</div>
-        <div id="success-body">Your pop-up city has been sent for review and is now showing as a preview pin on the map. We'll verify the details and add it to the dataset.</div>
-        <button class="btn-primary" onclick="closeModal()" style="margin-top:20px;width:100%">Done</button>
+      <div id="form-success" hidden>
+        <div id="success-icon" aria-hidden="true">✓</div>
+        <h2 id="success-title">Submitted</h2>
+        <p id="success-body">Your pop-up city has been sent for review and is showing as a preview pin on the map. We'll verify the details and add it to the dataset.</p>
+        <button type="button" class="btn-primary" id="btn-done" style="margin-top:20px;width:100%">Done</button>
       </div>
     </div>
   </div>
@@ -740,9 +912,6 @@ label {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
 <script>
-// ── DATA ──────────────────────────────────────────────────────────────────
-// status: 'live' | 'upcoming' | 'past'
-// family: 'zuzalu' | 'edge' | 'mu' | 'vitalia' | 'zanzalu' | 'shanhai' | 'network' | 'other'
 const EVENTS = [
 
 // ═══════════════════════════ ARGENTINA ═══════════════════════════════════
@@ -888,309 +1057,529 @@ const EVENTS = [
 
 ];
 
-// ── CONFIG ────────────────────────────────────────────────────────────────
 const FAMILY_COLOR = {
-  zuzalu:'#b47eff', edge:'#00d4ff', mu:'#ff5e8a',
-  vitalia:'#00e676', zanzalu:'#ffd600', shanhai:'#ff7043',
-  network:'#4fc3f7', other:'#7b9fff',
+  zuzalu: "#b47eff", edge: "#00d4ff", mu: "#ff5e8a",
+  vitalia: "#00e676", zanzalu: "#ffd600", shanhai: "#ff7043",
+  network: "#4fc3f7", other: "#7b9fff",
 };
 const FAMILY_LABEL = {
-  zuzalu:'Zuzalu Ecosystem', edge:'Edge City', mu:'The Mu',
-  vitalia:'Vitalia', zanzalu:'Zanzalu', shanhai:'ShanHaiWoo',
-  network:'Network School', other:'Independent',
+  zuzalu: "Zuzalu Ecosystem", edge: "Edge City", mu: "The Mu",
+  vitalia: "Vitalia", zanzalu: "Zanzalu", shanhai: "ShanHaiWoo",
+  network: "Network School", other: "Independent",
 };
+const INK = ["zuzalu", "edge", "mu", "vitalia", "zanzalu", "shanhai", "network", "other"];
 
-function pulseSVG(color, status) {
-  const r = status === 'live' ? 12 : 10;
-  const glow = status === 'live' ? `<circle cx="14" cy="14" r="12" fill="${color}" opacity="0.15"/>` : '';
-  const ring = status === 'upcoming'
-    ? `<circle cx="14" cy="14" r="9" fill="none" stroke="${color}" stroke-width="1.5" stroke-dasharray="3 2" opacity="0.7"/>`
-    : `<circle cx="14" cy="14" r="9" fill="${color}" opacity="${status === 'past' ? 0.3 : 0.9}"/>`;
-  const dot = `<circle cx="14" cy="14" r="${status === 'past' ? 4 : 5}" fill="${status === 'past' ? color+'88' : '#000'}" opacity="${status === 'past' ? 0.5 : 0.7}"/>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28">${glow}${ring}${dot}</svg>`;
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const mobileQuery = window.matchMedia("(max-width: 760px)");
+function prefersReducedMotion() { return motionQuery.matches; }
+function isMobile() { return mobileQuery.matches; }
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[ch]));
 }
 
-function makeIcon(family, status) {
-  const color = FAMILY_COLOR[family] || '#7b9fff';
+function familyKey(family) {
+  return INK.includes(family) ? family : "other";
+}
+
+function pulseSVG(color, status) {
+  const shell = `<circle cx="14" cy="14" r="9.2" fill="#ffffff" stroke="#1a2240" stroke-width="1.75"/>`;
+  let glyph = "";
+  if (status === "live") {
+    glyph = `<circle cx="14" cy="14" r="6" fill="${color}" stroke="#1a2240" stroke-width="1.25"/><circle cx="14" cy="14" r="2.1" fill="#ffffff" stroke="#1a2240" stroke-width="1"/>`;
+  } else if (status === "upcoming") {
+    glyph = `<circle cx="14" cy="14" r="5.4" fill="none" stroke="#1a2240" stroke-width="1.5" stroke-dasharray="2.4 2.1"/><circle cx="14" cy="14" r="2.3" fill="${color}" stroke="#1a2240" stroke-width="1"/>`;
+  } else {
+    glyph = `<circle cx="14" cy="14" r="2.5" fill="${color}" stroke="#1a2240" stroke-width="1.25"/>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">${shell}${glyph}</svg>`;
+}
+
+function makeIcon(d) {
+  const color = FAMILY_COLOR[d.family] || FAMILY_COLOR.other;
+  const label = `${d.name}, ${d.city}, ${d.country}, ${d.status}`;
   return L.divIcon({
-    html: pulseSVG(color, status),
-    className: '',
+    html: `${pulseSVG(color, d.status)}<span class="visually-hidden">${escapeHtml(label)}</span>`,
+    className: "pin",
     iconSize: [28, 28],
     iconAnchor: [14, 14],
     popupAnchor: [0, -16],
   });
 }
 
-function tagHTML(themes) {
-  return (themes || []).slice(0,3).map(t =>
-    `<span class="pop-tag" style="background:rgba(42,91,215,0.08);color:#2a5bd7;border:1px solid rgba(42,91,215,0.25)">${t}</span>`
-  ).join('');
+function statusBadge(status) {
+  const spec = {
+    live: ["s-live", "●", "Live"],
+    upcoming: ["s-upcoming", "◆", "Upcoming"],
+    past: ["s-past", "○", "Past"],
+  }[status] || ["s-past", "○", "Past"];
+  return `<span class="li-status ${spec[0]}"><span aria-hidden="true">${spec[1]} </span>${spec[2]}</span>`;
 }
 
-function statusBadge(s) {
-  if (s === 'live') return `<span class="li-status s-live">● Live</span>`;
-  if (s === 'upcoming') return `<span class="li-status s-upcoming">◆ Upcoming</span>`;
-  return `<span class="li-status s-past">○ Past</span>`;
+function externalLink(url, name) {
+  if (!url) return "";
+  let href = "";
+  try {
+    const parsed = new URL(url, window.location.href);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+    href = parsed.href;
+  } catch (_) {
+    return "";
+  }
+  return `<a class="pop-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">Website<span class="visually-hidden"> for ${escapeHtml(name)}</span></a>`;
 }
 
 function popupHTML(d) {
-  const fc = FAMILY_COLOR[d.family] || '#7b9fff';
-  const fl = FAMILY_LABEL[d.family] || 'Independent';
+  const key = familyKey(d.family);
+  const label = FAMILY_LABEL[d.family] || FAMILY_LABEL.other;
+  const themes = (d.themes || []).slice(0, 3).map((theme) =>
+    `<span class="pop-tag tag-theme">${escapeHtml(theme)}</span>`
+  ).join("");
+  const when = d.dates ? escapeHtml(d.dates) : "";
+  const pax = d.pax ? ` · ${escapeHtml(d.pax)}` : "";
   return `
-    <div class="pop-name" style="color:${fc}">${d.name}</div>
-    <div class="pop-loc">📍 ${d.city}, ${d.country}</div>
-    <div class="pop-dates">📅 ${d.dates}${d.pax ? ` &nbsp;·&nbsp; 👥 ${d.pax}` : ''}</div>
-    <div class="pop-desc">${d.desc}</div>
+    <p class="pop-kicker chip chip-${key}">${escapeHtml(label)}</p>
+    <p class="pop-name">${escapeHtml(d.name)}</p>
+    <p class="pop-loc">${escapeHtml(d.city)}, ${escapeHtml(d.country)}</p>
+    <p class="pop-dates">${when}${pax}</p>
+    <p class="pop-desc">${escapeHtml(d.desc || "")}</p>
     <div class="pop-meta">
       ${statusBadge(d.status)}
-      <span class="pop-tag" style="background:${fc}22;color:${fc};border:1px solid ${fc}44">${fl}</span>
-      ${tagHTML(d.themes)}
-      ${d.url ? `<a class="pop-link" href="${d.url}" target="_blank" rel="noopener">↗ site</a>` : ''}
+      ${themes}
+      ${externalLink(d.url, d.name)}
     </div>`;
 }
 
-// ── MAP ───────────────────────────────────────────────────────────────────
-const map = L.map('map', {
+const map = L.map("map", {
   center: [22, 20],
   zoom: 3,
+  maxZoom: 16,
   zoomControl: true,
-  attributionControl: false,
+  attributionControl: true,
+  scrollWheelZoom: true,
+  zoomAnimation: !prefersReducedMotion(),
+  fadeAnimation: !prefersReducedMotion(),
+  markerZoomAnimation: !prefersReducedMotion(),
 });
+map.getContainer().setAttribute("aria-label", "World map of pop-up cities");
+map.getContainer().setAttribute("aria-describedby", "map-help");
 
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
-  maxZoom: 18,
+const baseAttribution = '&copy; <a href="https://www.esri.com/" rel="noopener noreferrer">Esri</a>, HERE, Garmin, FAO, NOAA, USGS, &copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap</a>';
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 16,
+  attribution: baseAttribution,
 }).addTo(map);
-
-// Subtle labels layer on top
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png', {
-  maxZoom: 18, opacity: 0.7,
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 16,
 }).addTo(map);
-
-L.control.attribution({ prefix: '©<a href="https://carto.com" style="color:#2a5bd7">CartoDB</a>' }).addTo(map);
 
 const cluster = L.markerClusterGroup({
   maxClusterRadius: 40,
-  iconCreateFunction: c => L.divIcon({
-    html: `<div class="mc-inner">${c.getChildCount()}</div>`,
-    className: 'mc-outer',
-    iconSize: [36, 36],
-  }),
+  animate: !prefersReducedMotion(),
+  animateAddingMarkers: !prefersReducedMotion(),
+  iconCreateFunction: (group) => {
+    const count = group.getChildCount();
+    return L.divIcon({
+      html: `<div class="mc-inner"><span class="visually-hidden">${count} pop-up cities</span><span aria-hidden="true">${count}</span></div>`,
+      className: "mc-outer",
+      iconSize: [40, 40],
+    });
+  },
 });
 
 const markers = EVENTS.map((d, i) => {
-  const m = L.marker([d.lat, d.lng], { icon: makeIcon(d.family, d.status) });
-  m.bindPopup(popupHTML(d), { className: 'cpop', maxWidth: 340 });
-  m._idx = i;
-  return m;
+  const marker = L.marker([d.lat, d.lng], {
+    icon: makeIcon(d),
+    title: `${d.name} — ${d.city}, ${d.country}`,
+    keyboard: true,
+    riseOnHover: true,
+  });
+  marker.bindPopup(popupHTML(d), {
+    className: "cpop",
+    maxWidth: 320,
+    autoPanPaddingTopLeft: [20, 120],
+    autoPanPaddingBottomRight: [20, 24],
+  });
+  marker._idx = i;
+  marker.on("popupopen", () => highlightListItem(i));
+  return marker;
 });
-
 map.addLayer(cluster);
 
-// ── FILTER STATE ──────────────────────────────────────────────────────────
-let fStatus = 'all', fFamily = 'all', fSearch = '';
+let fStatus = "all";
+let fFamily = "all";
+let fSearch = "";
+let modalReturnFocus = null;
+let previewMarker = null;
 
 function updateStats() {
-  const live = EVENTS.filter(e => e.status === 'live').length;
-  const up = EVENTS.filter(e => e.status === 'upcoming').length;
-  const past = EVENTS.filter(e => e.status === 'past').length;
-  document.getElementById('s-live').textContent = `● ${live} live`;
-  document.getElementById('s-up').textContent = `◆ ${up} upcoming`;
-  document.getElementById('s-past').textContent = `○ ${past} past`;
+  const live = EVENTS.filter((e) => e.status === "live").length;
+  const up = EVENTS.filter((e) => e.status === "upcoming").length;
+  const past = EVENTS.filter((e) => e.status === "past").length;
+  document.getElementById("s-live").textContent = `${live} live`;
+  document.getElementById("s-up").textContent = `${up} upcoming`;
+  document.getElementById("s-past").textContent = `${past} past`;
+  document.getElementById("t-live").textContent = `${live} live`;
+  document.getElementById("t-up").textContent = `${up} upcoming`;
+  document.getElementById("t-past").textContent = `${past} past`;
+}
+
+function highlightListItem(index) {
+  document.querySelectorAll(".li-btn").forEach((el) => {
+    el.classList.remove("active");
+    el.removeAttribute("aria-current");
+  });
+  const btn = document.querySelector(`.li-btn[data-idx="${index}"]`);
+  if (!btn) return;
+  btn.classList.add("active");
+  btn.setAttribute("aria-current", "true");
+  const list = document.getElementById("list");
+  const delta = btn.getBoundingClientRect().top - list.getBoundingClientRect().top;
+  if (delta < 0 || delta > list.clientHeight - btn.offsetHeight) {
+    list.scrollTop += delta - 8;
+  }
+}
+
+function focusEvent(index) {
+  const marker = markers[index];
+  const reveal = () => {
+    const popup = marker.getPopup();
+    const padTop = isMobile() ? 124 : 20;
+    popup.options.maxWidth = Math.min(320, window.innerWidth - 36);
+    popup.options.autoPanPaddingTopLeft = [16, padTop];
+    popup.options.autoPanPaddingBottomRight = [16, 32];
+    cluster.zoomToShowLayer(marker, () => {
+      marker.openPopup();
+      highlightListItem(index);
+    });
+  };
+  const sidebar = document.getElementById("sidebar");
+  if (isMobile() && sidebar.classList.contains("open")) {
+    let started = false;
+    const done = (event) => {
+      if (event && event.target !== sidebar) return;
+      if (started) return;
+      started = true;
+      sidebar.removeEventListener("transitionend", done);
+      reveal();
+    };
+    sidebar.addEventListener("transitionend", done);
+    closeSidebar({ restoreFocus: false });
+    setTimeout(done, 320);
+    return;
+  }
+  reveal();
 }
 
 function render() {
+  map.closePopup();
   cluster.clearLayers();
-  const listEl = document.getElementById('list');
-  listEl.innerHTML = '';
+  const listEl = document.getElementById("list");
+  listEl.replaceChildren();
   let shown = 0;
+  const query = fSearch.toLowerCase().trim();
 
   EVENTS.forEach((d, i) => {
-    const sm = fStatus === 'all' || d.status === fStatus;
-    const fm = fFamily === 'all' || d.family === fFamily;
-    const q = fSearch.toLowerCase();
-    const qm = !q || d.name.toLowerCase().includes(q)
-      || d.city.toLowerCase().includes(q)
-      || d.country.toLowerCase().includes(q)
-      || (d.themes||[]).some(t => t.toLowerCase().includes(q))
-      || (d.desc||'').toLowerCase().includes(q);
+    const statusOk = fStatus === "all" || d.status === fStatus;
+    const familyOk = fFamily === "all" || d.family === fFamily;
+    const haystack = [
+      d.name, d.city, d.country, d.desc, ...(d.themes || []),
+    ].join(" ").toLowerCase();
+    if (!statusOk || !familyOk || (query && !haystack.includes(query))) return;
 
-    if (sm && fm && qm) {
-      cluster.addLayer(markers[i]);
-      shown++;
-      const fc = FAMILY_COLOR[d.family] || '#7b9fff';
-      const div = document.createElement('div');
-      div.className = 'li';
-      div.innerHTML = `
-        <div class="li-name">${d.name}</div>
-        <div class="li-loc">${d.city} · ${d.country}</div>
-        <div class="li-bottom">
-          ${statusBadge(d.status)}
-          <span class="li-status" style="font-family:var(--mono);font-size:8px;padding:1px 5px;text-transform:uppercase;letter-spacing:.7px;font-weight:700;background:${fc}22;color:${fc};border:1px solid ${fc}44">${FAMILY_LABEL[d.family]||''}</span>
-          <span class="li-dates">${d.dates ? d.dates.split(',')[0] : ''}</span>
-        </div>`;
-      div.addEventListener('click', () => {
-        map.setView([d.lat, d.lng], 10, { animate: true });
-        markers[i].openPopup();
-        document.querySelectorAll('.li').forEach(e => e.classList.remove('active'));
-        div.classList.add('active');
-        if (window.innerWidth <= 700) document.getElementById('sidebar').classList.remove('open');
-      });
-      listEl.appendChild(div);
-    }
+    cluster.addLayer(markers[i]);
+    shown += 1;
+    const key = familyKey(d.family);
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `li-btn ink-${key}`;
+    btn.dataset.idx = String(i);
+    btn.innerHTML = `
+      <div class="li-name">${escapeHtml(d.name)}</div>
+      <div class="li-loc">${escapeHtml(d.city)} · ${escapeHtml(d.country)}</div>
+      <div class="li-bottom">
+        ${statusBadge(d.status)}
+        <span class="chip chip-${key}">${escapeHtml(FAMILY_LABEL[d.family] || FAMILY_LABEL.other)}</span>
+        <span class="li-dates">${escapeHtml(d.dates || "")}</span>
+      </div>`;
+    btn.addEventListener("click", () => focusEvent(i, btn));
+    li.appendChild(btn);
+    listEl.appendChild(li);
   });
 
-  document.getElementById('count-pill').textContent = `${shown} pop-up cities`;
+  if (!shown) {
+    const li = document.createElement("li");
+    li.className = "empty";
+    li.textContent = "No pop-up cities match these filters.";
+    listEl.appendChild(li);
+  }
+
+  const summary = `${shown} of ${EVENTS.length} pop-up cities`;
+  document.getElementById("count-pill").textContent = summary;
+  document.getElementById("t-shown").innerHTML =
+    `<span aria-hidden="true">${shown} shown</span><span class="visually-hidden">${summary}</span>`;
 }
 
-// ── CONTROLS ──────────────────────────────────────────────────────────────
-document.querySelectorAll('.sf').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.sf').forEach(x => x.classList.remove('active'));
-  b.classList.add('active');
-  fStatus = b.dataset.s;
-  render();
-}));
+function setPressed(selector, active) {
+  document.querySelectorAll(selector).forEach((el) => {
+    const on = el === active;
+    el.classList.toggle("active", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
 
-document.querySelectorAll('.ff').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.ff').forEach(x => x.classList.remove('active'));
-  b.classList.add('active');
-  fFamily = b.dataset.f;
-  render();
-}));
+function placeTitle() {
+  const title = document.getElementById("page-title");
+  const mobileClosed = isMobile() && !document.getElementById("sidebar").classList.contains("open");
+  const slot = document.getElementById(mobileClosed ? "toolbar-title-slot" : "sidebar-title-slot");
+  if (title.parentElement !== slot) slot.prepend(title);
+}
 
-document.getElementById('search').addEventListener('input', e => {
-  fSearch = e.target.value;
-  render();
-});
+function syncDrawer() {
+  const sidebar = document.getElementById("sidebar");
+  const open = sidebar.classList.contains("open");
+  const mobile = isMobile();
+  const toggle = document.getElementById("mob-toggle");
+  const scrim = document.getElementById("scrim");
+  document.getElementById("app").classList.toggle("drawer-open", mobile && open);
+  sidebar.inert = mobile && !open;
+  scrim.hidden = !(mobile && open);
+  toggle.setAttribute("aria-expanded", mobile && open ? "true" : "false");
+  document.getElementById("count-pill").setAttribute("aria-live", mobile ? "off" : "polite");
+  document.getElementById("t-shown").setAttribute("aria-live", mobile ? "polite" : "off");
+  placeTitle();
+}
 
-updateStats();
-render();
+function openSidebar() {
+  document.getElementById("sidebar").classList.add("open");
+  syncDrawer();
+  document.getElementById("search").focus();
+}
 
-// ── MODAL ─────────────────────────────────────────────────────────────────
-let previewMarker = null;
+function closeSidebar(options = {}) {
+  document.getElementById("sidebar").classList.remove("open");
+  syncDrawer();
+  if (options.restoreFocus !== false && isMobile()) {
+    document.getElementById("mob-toggle").focus();
+  }
+}
+
+function focusable(root) {
+  return [...root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled])')]
+    .filter((el) => el.tabIndex !== -1 && el.getClientRects().length > 0);
+}
 
 function openModal() {
-  document.getElementById('modal-overlay').classList.add('open');
-  document.getElementById('submit-form').style.display = '';
-  document.getElementById('form-success').style.display = 'none';
-  document.body.style.overflow = 'hidden';
+  modalReturnFocus = document.activeElement;
+  const overlay = document.getElementById("modal-overlay");
+  document.getElementById("submit-form").hidden = false;
+  document.getElementById("form-success").hidden = true;
+  document.getElementById("modal").setAttribute("aria-labelledby", "modal-title");
+  document.getElementById("modal").setAttribute("aria-describedby", "modal-sub");
+  overlay.classList.add("open");
+  document.getElementById("app").inert = true;
+  requestAnimationFrame(() => document.getElementById("f-name").focus());
 }
 
 function closeModal() {
-  document.getElementById('modal-overlay').classList.remove('open');
-  document.body.style.overflow = '';
+  const overlay = document.getElementById("modal-overlay");
+  if (!overlay.classList.contains("open")) return;
+  overlay.classList.remove("open");
+  document.getElementById("app").inert = false;
+  const back = modalReturnFocus;
+  modalReturnFocus = null;
+  if (back && typeof back.focus === "function") back.focus();
 }
 
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+function showSuccess() {
+  document.getElementById("submit-form").hidden = true;
+  document.getElementById("form-success").hidden = false;
+  document.getElementById("modal").setAttribute("aria-labelledby", "success-title");
+  document.getElementById("modal").removeAttribute("aria-describedby");
+  document.getElementById("modal-overlay").classList.add("open");
+  document.getElementById("app").inert = true;
+  document.getElementById("btn-done").focus();
+}
 
-// ── GEOCODE (Nominatim) ────────────────────────────────────────────────────
+function setGeoStatus(msg, type) {
+  const el = document.getElementById("geo-status");
+  el.textContent = msg;
+  el.style.color = type === "ok" ? "var(--vitalia)" : type === "warn" ? "var(--upcoming)" : "var(--text-dim)";
+}
+
 async function geocode() {
-  const city    = document.getElementById('f-city').value.trim();
-  const country = document.getElementById('f-country').value.trim();
-  const status  = document.getElementById('geo-status');
-  const btn     = document.getElementById('geo-btn');
-
+  const city = document.getElementById("f-city").value.trim();
+  const country = document.getElementById("f-country").value.trim();
+  const btn = document.getElementById("geo-btn");
   if (!city || !country) {
-    setGeoStatus('Please fill in City and Country first.', 'warn'); return;
+    setGeoStatus("Enter a city and country first.", "warn");
+    return;
   }
-
   btn.disabled = true;
-  setGeoStatus('⟳ Searching…', 'info');
-
+  setGeoStatus("Searching…", "info");
   try {
     const q = encodeURIComponent(`${city}, ${country}`);
     const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${q}&format=json&limit=1`, {
-      headers: { 'Accept-Language': 'en', 'User-Agent': 'PopupCitiesMap/1.0' }
+      headers: { "Accept-Language": "en" },
     });
+    if (!res.ok) throw new Error("geocode failed");
     const data = await res.json();
-    if (data.length === 0) { setGeoStatus('⚠ Location not found — enter coordinates manually.', 'warn'); return; }
-    const { lat, lon, display_name } = data[0];
-    document.getElementById('f-lat').value = parseFloat(lat).toFixed(4);
-    document.getElementById('f-lng').value = parseFloat(lon).toFixed(4);
-    setGeoStatus(`✓ Found: ${display_name.split(',').slice(0,2).join(',')}`, 'ok');
-  } catch (err) {
-    setGeoStatus('⚠ Geocoding failed — enter coordinates manually.', 'warn');
+    if (!data.length) {
+      setGeoStatus("Location not found. Enter coordinates manually.", "warn");
+      return;
+    }
+    document.getElementById("f-lat").value = Number.parseFloat(data[0].lat).toFixed(4);
+    document.getElementById("f-lng").value = Number.parseFloat(data[0].lon).toFixed(4);
+    const shortName = String(data[0].display_name || "").split(",").slice(0, 2).join(",");
+    setGeoStatus(`Found: ${shortName}`, "ok");
+  } catch (_) {
+    setGeoStatus("Geocoding failed. Enter coordinates manually.", "warn");
   } finally {
     btn.disabled = false;
   }
 }
 
-function setGeoStatus(msg, type) {
-  const el = document.getElementById('geo-status');
-  el.textContent = msg;
-  el.style.color = type === 'ok' ? 'var(--vitalia)' : type === 'warn' ? 'var(--upcoming)' : 'var(--text-dim)';
-}
-
-// ── PREVIEW PIN ────────────────────────────────────────────────────────────
-function previewPin() {
-  const lat  = parseFloat(document.getElementById('f-lat').value);
-  const lng  = parseFloat(document.getElementById('f-lng').value);
-  const name = document.getElementById('f-name').value.trim() || 'New Pop-up City';
-  const city = document.getElementById('f-city').value.trim();
-  const country = document.getElementById('f-country').value.trim();
-
-  if (isNaN(lat) || isNaN(lng)) {
-    setGeoStatus('⚠ Use auto-detect or enter coordinates first.', 'warn'); return;
+function previewPin(options = {}) {
+  const lat = Number.parseFloat(document.getElementById("f-lat").value);
+  const lng = Number.parseFloat(document.getElementById("f-lng").value);
+  const name = document.getElementById("f-name").value.trim() || "New pop-up city";
+  const city = document.getElementById("f-city").value.trim();
+  const country = document.getElementById("f-country").value.trim();
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+    setGeoStatus("Use auto-detect or enter valid coordinates first.", "warn");
+    return false;
   }
-
-  if (previewMarker) { previewMarker.remove(); }
-
-  const previewIcon = L.divIcon({
-    html: `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" class="preview-marker">
-      <circle cx="16" cy="16" r="14" fill="rgba(42,91,215,0.15)" stroke="#2a5bd7" stroke-width="2"/>
-      <circle cx="16" cy="16" r="6" fill="#2a5bd7"/>
-      <circle cx="16" cy="16" r="3" fill="#fff"/>
+  if (previewMarker) previewMarker.remove();
+  const icon = L.divIcon({
+    html: `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" class="preview-marker" aria-hidden="true">
+      <circle cx="16" cy="16" r="12" fill="#ffffff" stroke="#1a2240" stroke-width="2"/>
+      <circle cx="16" cy="16" r="6" fill="#2a5bd7" stroke="#1a2240" stroke-width="1.25"/>
+      <circle cx="16" cy="16" r="2" fill="#ffffff"/>
     </svg>`,
-    className: '',
+    className: "",
     iconSize: [32, 32],
     iconAnchor: [16, 16],
     popupAnchor: [0, -18],
   });
-
-  previewMarker = L.marker([lat, lng], { icon: previewIcon })
-    .bindPopup(`
-      <div class="pop-name" style="color:#2a5bd7">${name} <span style="font-size:10px;font-weight:400;color:#6b7a99">(preview)</span></div>
-      <div class="pop-loc">📍 ${city}${country ? ', ' + country : ''}</div>
-      <div class="pop-desc" style="font-style:italic;color:#9aabcc">This pin is a local preview. Submit the form to send for review.</div>
-    `, { className: 'cpop', maxWidth: 280 })
-    .addTo(map);
-
-  map.setView([lat, lng], 8, { animate: true });
+  previewMarker = L.marker([lat, lng], {
+    icon,
+    title: `${name} preview`,
+    keyboard: true,
+    zIndexOffset: 1000,
+  }).bindPopup(`
+      <p class="pop-name">${escapeHtml(name)} <span class="pop-loc">(preview)</span></p>
+      <p class="pop-loc">${escapeHtml(city)}${country ? ", " + escapeHtml(country) : ""}</p>
+      <p class="pop-desc">This pin is a local preview. Submit the form to send it for review.</p>
+    `, { className: "cpop", maxWidth: 280 }).addTo(map);
+  map.setView([lat, lng], 8, { animate: !prefersReducedMotion() });
   previewMarker.openPopup();
-  closeModal();
+  if (!options.keepOpen) closeModal();
+  return true;
 }
 
-// ── FORM SUBMIT ────────────────────────────────────────────────────────────
-document.getElementById('submit-form').addEventListener('submit', async function(e) {
+document.querySelectorAll(".sf").forEach((btn) => btn.addEventListener("click", () => {
+  setPressed(".sf", btn);
+  fStatus = btn.dataset.s;
+  render();
+}));
+document.querySelectorAll(".ff").forEach((btn) => btn.addEventListener("click", () => {
+  setPressed(".ff", btn);
+  fFamily = btn.dataset.f;
+  render();
+}));
+document.getElementById("search").addEventListener("input", (e) => {
+  fSearch = e.target.value;
+  render();
+});
+document.getElementById("search").addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && e.currentTarget.value) {
+    e.stopPropagation();
+    e.currentTarget.value = "";
+    fSearch = "";
+    render();
+  }
+});
+document.getElementById("mob-toggle").addEventListener("click", openSidebar);
+document.getElementById("sidebar-close").addEventListener("click", () => closeSidebar());
+document.getElementById("scrim").addEventListener("click", () => closeSidebar());
+document.getElementById("skip-list").addEventListener("click", () => {
+  if (isMobile()) openSidebar();
+});
+document.getElementById("submit-btn").addEventListener("click", openModal);
+document.getElementById("modal-close").addEventListener("click", closeModal);
+document.getElementById("btn-cancel").addEventListener("click", closeModal);
+document.getElementById("btn-done").addEventListener("click", closeModal);
+document.getElementById("btn-preview").addEventListener("click", () => previewPin());
+document.getElementById("geo-btn").addEventListener("click", geocode);
+document.getElementById("modal-overlay").addEventListener("click", (e) => {
+  if (e.target.id === "modal-overlay") closeModal();
+});
+
+document.addEventListener("keydown", (e) => {
+  const overlay = document.getElementById("modal-overlay");
+  const modalOpen = overlay.classList.contains("open");
+  if (e.key === "Tab" && modalOpen) {
+    const nodes = focusable(document.getElementById("modal"));
+    if (!nodes.length) return;
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+    return;
+  }
+  if (e.key !== "Escape") return;
+  if (modalOpen) {
+    closeModal();
+    return;
+  }
+  if (isMobile() && document.getElementById("sidebar").classList.contains("open")) {
+    closeSidebar();
+    return;
+  }
+  if (document.querySelector(".leaflet-popup")) map.closePopup();
+});
+
+document.getElementById("submit-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-
-  const btn = document.getElementById('btn-submit');
+  if (!previewPin({ keepOpen: true })) return;
+  const btn = document.getElementById("btn-submit");
   btn.disabled = true;
-  btn.textContent = 'Submitting…';
-
-  // Also fire preview pin
-  previewPin();
-
+  btn.textContent = "Submitting…";
   try {
-    // Netlify Forms submission via fetch
-    const formData = new FormData(this);
-    await fetch('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    const formData = new FormData(e.currentTarget);
+    await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams(formData).toString(),
     });
   } catch (_) {
-    // Submission may fail in local preview — that's fine, Netlify handles it on deploy
+    // Local preview has no Netlify form endpoint. The pin still shows.
   }
-
-  // Show success regardless (graceful degradation for local preview)
-  document.getElementById('modal-overlay').classList.add('open');
-  document.getElementById('submit-form').style.display = 'none';
-  document.getElementById('form-success').style.display = '';
+  e.currentTarget.reset();
+  setGeoStatus("", "info");
   btn.disabled = false;
-  btn.textContent = 'Submit for review →';
-  this.reset();
-  setGeoStatus('', 'info');
+  btn.textContent = "Submit for review";
+  showSuccess();
 });
+
+mobileQuery.addEventListener("change", () => {
+  syncDrawer();
+  setTimeout(() => map.invalidateSize(), 60);
+});
+window.addEventListener("resize", () => map.invalidateSize());
+window.addEventListener("load", () => map.invalidateSize());
+
+updateStats();
+render();
+syncDrawer();
 </script>
 </body>
 </html>
