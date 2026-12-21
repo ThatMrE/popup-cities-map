@@ -1321,6 +1321,25 @@ function render() {
   document.getElementById("count-pill").textContent = summary;
   document.getElementById("t-shown").innerHTML =
     `<span aria-hidden="true">${shown} shown</span><span class="visually-hidden">${summary}</span>`;
+  listEl.scrollTop = 0;
+  if (didInitialRender) revealResults();
+  didInitialRender = true;
+}
+
+let didInitialRender = false;
+
+function revealResults() {
+  const layers = cluster.getLayers();
+  if (!layers.length || !map.getSize().x) return;
+  const view = map.getBounds();
+  const visible = layers.some((layer) => view.contains(layer.getLatLng()));
+  if (visible) return;
+  const bounds = L.latLngBounds(layers.map((layer) => layer.getLatLng()));
+  map.fitBounds(bounds.pad(0.35), {
+    animate: !prefersReducedMotion(),
+    maxZoom: layers.length === 1 ? 8 : 5,
+    padding: [28, 28],
+  });
 }
 
 function setPressed(selector, active) {
