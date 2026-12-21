@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Pop-up Cities &amp; Zuzalu Ecosystem — Global Map</title>
+<meta name="description" content="Interactive map of pop-up cities and Zuzalu-ecosystem villages from 2023 to 2026. Filter live, upcoming, and past communities worldwide.">
+<meta name="author" content="Elliot Roth">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f5f6f8">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://popupcitiesmap.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pop-up Cities Map">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Pop-up Cities &amp; Zuzalu Ecosystem — Global Map">
+<meta property="og:description" content="Interactive map of pop-up cities and Zuzalu-ecosystem villages from 2023 to 2026. Filter live, upcoming, and past communities worldwide.">
+<meta property="og:url" content="https://popupcitiesmap.netlify.app/">
+<meta property="og:image" content="https://popupcitiesmap.netlify.app/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pop-up Cities and Zuzalu Ecosystem global map">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pop-up Cities &amp; Zuzalu Ecosystem — Global Map">
+<meta name="twitter:description" content="Interactive map of pop-up cities and Zuzalu-ecosystem villages from 2023 to 2026. Filter live, upcoming, and past communities worldwide.">
+<meta name="twitter:image" content="https://popupcitiesmap.netlify.app/og-image.png">
+<meta name="twitter:image:alt" content="Pop-up Cities and Zuzalu Ecosystem global map">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pop-up Cities & Zuzalu Ecosystem — Global Map",
+  "url": "https://popupcitiesmap.netlify.app/",
+  "description": "Interactive map of pop-up cities and Zuzalu-ecosystem villages from 2023 to 2026. Filter live, upcoming, and past communities worldwide.",
+  "applicationCategory": "ReferenceApplication",
+  "operatingSystem": "Web",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Elliot Roth" }
+}
+</script>
+<style>
+/* Text meets WCAG AA (4.5:1). Control borders meet 3:1. Marker fills stay bright; a dark ring carries the boundary. */
+:root {
+  --void: #f5f6f8;
+  --deep: #ffffff;
+  --surface: #fafbfc;
+  --panel: #f0f2f5;
+  --line: #d8dee8;
+  --border-strong: #6a7386;
+  --brand: #2a5bd7;
+  --brand-ink: #1e40af;
+  --live: #087443;
+  --past: #55637c;
+  --upcoming: #8f4f00;
+  --zuzalu: #6d28d9;
+  --edge: #0369a1;
+  --mu: #be185d;
+  --vitalia: #0b6e49;
+  --zanzalu: #92400e;
+  --shanhai: #ae3b0c;
+  --network: #0369a1;
+  --other: #4b5a7a;
+  --text: #1a2240;
+  --text-dim: #5c6b88;
+  --font: "Outfit", "Inter", "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --toolbar-h: 0px;
+  --shadow: 0 8px 28px rgba(16, 24, 48, 0.12);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--void);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.45;
+  overflow: hidden;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--brand-ink);
+  outline-offset: 2px;
+}
+::placeholder { color: var(--text-dim); opacity: 1; }
+::selection { background: rgba(42, 91, 215, 0.18); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 10000;
+  background: #fff;
+  color: var(--text);
+  border: 2px solid var(--brand-ink);
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+#app {
+  display: flex;
+  height: 100%;
+  height: 100dvh;
+  width: 100%;
+  position: relative;
+}
+
+#sidebar {
+  width: 380px;
+  min-width: 300px;
+  background: var(--deep);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  min-height: 0;
+  position: relative;
+}
+#sidebar::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand), var(--vitalia), var(--upcoming));
+}
+
+#header {
+  padding: 18px 16px 14px;
+  background: var(--void);
+  border-bottom: 1px solid var(--line);
+}
+.header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+#page-title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--brand);
+}
+.sub {
+  margin: 6px 0 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.stat {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.stat-live { background: rgba(8, 116, 67, 0.10); color: var(--live); border-color: rgba(8, 116, 67, 0.45); }
+.stat-up { background: rgba(143, 79, 0, 0.10); color: var(--upcoming); border-color: rgba(143, 79, 0, 0.45); }
+.stat-past { background: rgba(85, 99, 124, 0.10); color: var(--past); border-color: rgba(85, 99, 124, 0.45); }
+
+#sidebar-close {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+}
+
+#search-wrap { padding: 12px 14px 10px; border-bottom: 1px solid var(--line); }
+#search {
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 16px;
+  padding: 10px 12px;
+  min-height: 44px;
+}
+#search:focus-visible { border-color: var(--brand); }
+
+#status-filters, #family-filters { border-bottom: 1px solid var(--line); }
+#status-filters {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px;
+  overflow-x: auto;
+}
+.sf, .ff {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  padding: 8px 10px;
+}
+.sf { flex: 1 0 auto; min-height: 40px; text-align: center; }
+.ff { min-height: 32px; }
+.sf:hover, .ff:hover { color: var(--text); border-color: var(--brand); }
+.sf:focus-visible, .ff:focus-visible, .li-btn:focus-visible { outline-offset: -2px; }
+.sf.active[data-s="all"] { background: rgba(42, 91, 215, 0.10); color: var(--brand); border-color: var(--brand); }
+.sf.active[data-s="live"] { background: rgba(8, 116, 67, 0.10); color: var(--live); border-color: var(--live); }
+.sf.active[data-s="upcoming"] { background: rgba(143, 79, 0, 0.10); color: var(--upcoming); border-color: var(--upcoming); }
+.sf.active[data-s="past"] { background: rgba(85, 99, 124, 0.12); color: var(--past); border-color: var(--past); }
+
+#family-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px 12px;
+}
+.ff.active[data-f="all"] { background: rgba(42, 91, 215, 0.10); color: var(--brand); border-color: var(--brand); }
+.ff.active[data-f="zuzalu"] { background: rgba(109, 40, 217, 0.10); color: var(--zuzalu); border-color: var(--zuzalu); }
+.ff.active[data-f="edge"] { background: rgba(3, 105, 161, 0.10); color: var(--edge); border-color: var(--edge); }
+.ff.active[data-f="mu"] { background: rgba(190, 24, 93, 0.10); color: var(--mu); border-color: var(--mu); }
+.ff.active[data-f="vitalia"] { background: rgba(11, 110, 73, 0.10); color: var(--vitalia); border-color: var(--vitalia); }
+.ff.active[data-f="zanzalu"] { background: rgba(146, 64, 14, 0.10); color: var(--zanzalu); border-color: var(--zanzalu); }
+.ff.active[data-f="shanhai"] { background: rgba(174, 59, 12, 0.10); color: var(--shanhai); border-color: var(--shanhai); }
+.ff.active[data-f="network"] { background: rgba(3, 105, 161, 0.10); color: var(--network); border-color: var(--network); }
+.ff.active[data-f="other"] { background: rgba(75, 90, 122, 0.10); color: var(--other); border-color: var(--other); }
+
+#list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.li-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-left: 4px solid var(--other);
+  padding: 12px 14px;
+  display: block;
+}
+.li-btn.ink-zuzalu { border-left-color: var(--zuzalu); }
+.li-btn.ink-edge { border-left-color: var(--edge); }
+.li-btn.ink-mu { border-left-color: var(--mu); }
+.li-btn.ink-vitalia { border-left-color: var(--vitalia); }
+.li-btn.ink-zanzalu { border-left-color: var(--zanzalu); }
+.li-btn.ink-shanhai { border-left-color: var(--shanhai); }
+.li-btn.ink-network { border-left-color: var(--network); }
+.li-btn.ink-other { border-left-color: var(--other); }
+.li-btn:hover, .li-btn.active { background: var(--panel); }
+.li-name { font-weight: 700; font-size: 15px; line-height: 1.3; color: var(--text); }
+.li-loc { font-family: var(--mono); font-size: 12px; color: var(--text-dim); margin-top: 3px; }
+.li-bottom { display: flex; gap: 6px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+.li-status, .pop-tag, .chip {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+}
+.li-dates { font-family: var(--mono); font-size: 12px; color: var(--text-dim); }
+.s-live { background: rgba(8, 116, 67, 0.10); color: var(--live); border-color: rgba(8, 116, 67, 0.45); }
+.s-upcoming { background: rgba(143, 79, 0, 0.10); color: var(--upcoming); border-color: rgba(143, 79, 0, 0.45); }
+.s-past { background: rgba(85, 99, 124, 0.10); color: var(--past); border-color: rgba(85, 99, 124, 0.45); }
+.chip-zuzalu { color: var(--zuzalu); background: rgba(109, 40, 217, 0.10); border-color: rgba(109, 40, 217, 0.5); }
+.chip-edge, .chip-network { color: var(--edge); background: rgba(3, 105, 161, 0.10); border-color: rgba(3, 105, 161, 0.5); }
+.chip-mu { color: var(--mu); background: rgba(190, 24, 93, 0.10); border-color: rgba(190, 24, 93, 0.5); }
+.chip-vitalia { color: var(--vitalia); background: rgba(11, 110, 73, 0.10); border-color: rgba(11, 110, 73, 0.5); }
+.chip-zanzalu { color: var(--zanzalu); background: rgba(146, 64, 14, 0.10); border-color: rgba(146, 64, 14, 0.5); }
+.chip-shanhai { color: var(--shanhai); background: rgba(174, 59, 12, 0.10); border-color: rgba(174, 59, 12, 0.5); }
+.chip-other { color: var(--other); background: rgba(75, 90, 122, 0.10); border-color: rgba(75, 90, 122, 0.5); }
+.empty { padding: 28px 16px; color: var(--text-dim); font-size: 15px; }
+
+#footer {
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--deep);
+}
+.sources {
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+#submit-btn {
+  width: 100%;
+  min-height: 44px;
+  background: var(--brand);
+  color: #fff;
+  border: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 10px 12px;
+}
+#submit-btn:hover { background: #1a4bbf; }
+#submit-btn:disabled { background: #5c6b88; cursor: not-allowed; }
+
+#map-wrap { flex: 1; position: relative; min-width: 0; }
+#map { height: 100%; width: 100%; background: #e8eaf0; }
+#map-toolbar { display: none; }
+#count-pill {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 900;
+  background: #fff;
+  border: 1px solid #7d8699;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 12px;
+  box-shadow: 0 1px 4px rgba(16, 24, 48, 0.08);
+}
+#scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1500;
+  border: 0;
+  padding: 0;
+  background: rgba(16, 24, 48, 0.46);
+  cursor: pointer;
+}
+#scrim[hidden] { display: none !important; }
+
+.noscript {
+  position: absolute;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #fff;
+  color: var(--text);
+  text-align: center;
+  font-size: 16px;
+}
+
+.cpop .leaflet-popup-content-wrapper {
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-family: var(--font);
+}
+.cpop .leaflet-popup-tip { background: #fff; border: 1px solid var(--border-strong); }
+.cpop .leaflet-popup-content {
+  margin: 14px 16px 16px;
+  min-width: 220px;
+  max-height: min(52vh, 380px);
+  overflow-y: auto;
+}
+.cpop .leaflet-popup-close-button {
+  color: var(--text) !important;
+  width: 32px !important;
+  height: 32px !important;
+  font-size: 20px !important;
+  line-height: 32px !important;
+  padding: 0 !important;
+  top: 6px !important;
+  right: 6px !important;
+}
+.pop-kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 28px 4px 0;
+}
+.pop-name { font-weight: 800; font-size: 1.2rem; line-height: 1.25; margin: 0 28px 6px 0; color: var(--text); }
+.pop-loc, .pop-dates { margin: 0 0 6px; font-family: var(--mono); font-size: 13px; }
+.pop-loc { color: var(--text-dim); }
+.pop-dates { color: var(--upcoming); }
+.pop-desc { margin: 0 0 10px; font-size: 15px; line-height: 1.55; color: var(--text); }
+.pop-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pop-link { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--edge); text-decoration: underline; text-underline-offset: 2px; }
+.tag-theme { color: var(--brand); background: rgba(42, 91, 215, 0.08); border-color: rgba(42, 91, 215, 0.35); }
+
+.leaflet-container { font-family: var(--font); background: #e8eaf0; }
+.leaflet-control-zoom a {
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  color: var(--text);
+  background: #fff;
+  border-color: var(--border-strong);
+}
+.leaflet-control-zoom a:hover { background: var(--panel); color: var(--text); }
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: var(--text-dim) !important;
+  font-family: var(--mono) !important;
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  max-width: min(70vw, 420px);
+}
+.leaflet-control-attribution a { color: var(--brand-ink) !important; text-decoration: underline; }
+.mc-outer {
+  background: #e7eefc !important;
+  border: 2px solid var(--brand-ink) !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.mc-inner {
+  color: var(--brand-ink);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+}
+
+#modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 24, 48, 0.5);
+  z-index: 9000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+#modal-overlay.open { display: flex; }
+#modal {
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 20px 60px rgba(16, 24, 48, 0.22);
+  width: 100%;
+  max-width: 640px;
+  max-height: min(90vh, 900px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 16px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--void);
+}
+#modal-title { margin: 0; font-weight: 800; font-size: 1.25rem; color: var(--brand); letter-spacing: -0.02em; }
+#modal-sub { margin: 4px 0 0; font-size: 14px; color: var(--text-dim); line-height: 1.45; }
+#modal-close {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  font-size: 22px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+#modal-body { overflow-y: auto; padding: 16px; flex: 1; }
+.form-row { margin-bottom: 14px; display: flex; gap: 12px; align-items: flex-end; }
+.form-row.two-col .field { flex: 1; min-width: 0; }
+.field { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+label { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-dim); }
+.req { color: var(--mu); }
+.hint { font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--text-dim); }
+#submit-form input[type="text"],
+#submit-form input[type="number"],
+#submit-form input[type="url"],
+#submit-form input[type="email"],
+#submit-form input[type="search"],
+#submit-form select,
+#submit-form textarea {
+  width: 100%;
+  background: var(--void);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-size: 16px;
+  padding: 10px 12px;
+  min-height: 44px;
+  border-radius: 0;
+}
+#submit-form textarea { min-height: 96px; resize: vertical; }
+#submit-form select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231a2240' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  appearance: none;
+}
+#geo-btn {
+  min-height: 44px;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  color: var(--brand-ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+}
+#geo-btn:hover { border-color: var(--brand); }
+#geo-btn:disabled { color: var(--text-dim); cursor: not-allowed; }
+#geo-status { font-family: var(--mono); font-size: 13px; color: var(--text-dim); }
+#form-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+}
+.btn-primary, .btn-secondary, .btn-preview {
+  min-height: 44px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+}
+.btn-primary { background: var(--brand); color: #fff; border: 0; }
+.btn-primary:hover { background: #1a4bbf; }
+.btn-primary:disabled { background: #5c6b88; cursor: not-allowed; }
+.btn-secondary { background: #fff; color: var(--text); border: 1px solid var(--border-strong); }
+.btn-secondary:hover { border-color: var(--text); }
+.btn-preview { background: #fff; color: var(--vitalia); border: 1px solid var(--vitalia); }
+.btn-preview:hover { background: rgba(11, 110, 73, 0.08); }
+#form-success { text-align: center; padding: 28px 12px; }
+#success-icon {
+  width: 56px; height: 56px; margin: 0 auto 14px;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--vitalia); border-radius: 50%;
+  color: var(--vitalia); font-size: 26px; font-weight: 700;
+  background: rgba(11, 110, 73, 0.10);
+}
+#success-title { margin: 0 0 8px; font-size: 1.4rem; font-weight: 800; }
+#success-body { margin: 0 auto; max-width: 40ch; color: var(--text-dim); font-size: 15px; line-height: 1.55; }
+
+@media (max-width: 760px) {
+  :root { --toolbar-h: calc(108px + env(safe-area-inset-top)); }
+  #sidebar {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: min(100%, 440px);
+    min-width: 0;
+    height: 100%;
+    transform: translateX(-105%);
+    z-index: 2000;
+    box-shadow: none;
+  }
+  #sidebar.open { transform: translateX(0); box-shadow: 8px 0 28px rgba(16, 24, 48, 0.2); }
+  #sidebar-close { display: inline-flex; align-items: center; justify-content: center; }
+  #header { padding: 12px 12px 10px; }
+  #page-title { font-size: 1.15rem; }
+  .sub { letter-spacing: 0.03em; }
+  .stat-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 8px; }
+  .stat { flex: 1 0 auto; text-align: center; padding: 6px 8px; }
+  .sf { min-height: 44px; }
+  #family-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .ff { flex: 0 0 auto; min-height: 40px; }
+  #map-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 1600;
+    padding: calc(8px + env(safe-area-inset-top)) 10px 8px;
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid #7d8699;
+  }
+  .toolbar-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  #toolbar-title-slot { flex: 1; min-width: 0; overflow: hidden; }
+  #toolbar-title-slot #page-title {
+    display: block;
+    max-width: 100%;
+    font-size: 1rem;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #mob-toggle { display: inline-flex; }
+  #toolbar-stats {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    align-items: center;
+  }
+  #t-shown { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; }
+  #count-pill { display: none; }
+  .leaflet-top.leaflet-left { top: auto; bottom: 96px; left: auto; right: 10px; }
+  .leaflet-control-zoom a { width: 40px; height: 40px; line-height: 40px; }
+  #app.drawer-open { --toolbar-h: 0px; }
+  #app.drawer-open #map-toolbar { display: none; }
+  #app.drawer-open .leaflet-top.leaflet-left { top: auto; bottom: 96px; }
+}
+#mob-toggle {
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--brand);
+  color: #fff;
+  border: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+#mob-toggle:hover { background: #1a4bbf; }
+@media (min-width: 761px) {
+  #mob-toggle { display: none; }
+}
+.hamburger {
+  width: 14px; height: 10px;
+  background:
+    linear-gradient(#fff, #fff) 0 0 / 100% 2px,
+    linear-gradient(#fff, #fff) 0 4px / 100% 2px,
+    linear-gradient(#fff, #fff) 0 8px / 100% 2px;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 640px) {
+  #modal-overlay { padding: 0; align-items: stretch; }
+  #modal { max-width: none; max-height: none; height: 100%; border: 0; }
+  .form-row.two-col, #form-actions { flex-direction: column; align-items: stretch; }
+  #form-actions button, #geo-btn { width: 100%; }
+}
+@media (max-height: 520px) {
+  #sidebar { overflow-y: auto; }
+  #list { flex: none; overflow: visible; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #sidebar { transition: transform 0.22s ease; }
+  #modal { animation: modalIn 0.2s ease; }
+  .preview-marker { animation: previewPulse 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes previewPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  .sf, .ff, .stat, .li-status, .chip, .pop-tag, #submit-btn, .btn-primary, .btn-preview {
+    border: 1px solid ButtonText;
+    forced-color-adjust: none;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+  .sf.active, .ff.active, .li-btn.active { outline: 2px solid Highlight; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#list" id="skip-list">Skip to city list</a>
+<a class="skip" href="#map">Skip to map</a>
+<div id="app">
+<aside id="sidebar" aria-label="Pop-up cities">
+  <div id="header">
+    <div class="header-top">
+      <div id="sidebar-title-slot"><h1 id="page-title">Pop-up Cities &amp; Zuzalu Ecosystem</h1></div>
+      <button type="button" id="sidebar-close" aria-label="Close city list">×</button>
+    </div>
+    <p class="sub">Global network state pop-up villages<br>2023–2026</p>
+    <div class="stat-row" role="group" aria-label="City counts">
+      <p class="stat stat-live"><span aria-hidden="true">● </span><span id="s-live">Live</span></p>
+      <p class="stat stat-up"><span aria-hidden="true">◆ </span><span id="s-up">Upcoming</span></p>
+      <p class="stat stat-past"><span aria-hidden="true">○ </span><span id="s-past">Past</span></p>
+    </div>
+  </div>
+  <div id="search-wrap">
+    <label for="search" class="visually-hidden">Search by city, country, or theme</label>
+    <input id="search" type="search" placeholder="Search city, country, theme…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="list">
+  </div>
+  <div id="status-filters" role="group" aria-label="Filter by status">
+    <button type="button" class="sf active" data-s="all" aria-pressed="true">All</button>
+    <button type="button" class="sf" data-s="live" aria-pressed="false">Live</button>
+    <button type="button" class="sf" data-s="upcoming" aria-pressed="false">Upcoming</button>
+    <button type="button" class="sf" data-s="past" aria-pressed="false">Past</button>
+  </div>
+  <div id="family-filters" role="group" aria-label="Filter by network">
+    <button type="button" class="ff active" data-f="all" aria-pressed="true">All networks</button>
+    <button type="button" class="ff" data-f="zuzalu" aria-pressed="false">Zuzalu</button>
+    <button type="button" class="ff" data-f="edge" aria-pressed="false">Edge City</button>
+    <button type="button" class="ff" data-f="mu" aria-pressed="false">The Mu</button>
+    <button type="button" class="ff" data-f="vitalia" aria-pressed="false">Vitalia</button>
+    <button type="button" class="ff" data-f="zanzalu" aria-pressed="false">Zanzalu</button>
+    <button type="button" class="ff" data-f="shanhai" aria-pressed="false">ShanHaiWoo</button>
+    <button type="button" class="ff" data-f="network" aria-pressed="false">Network School</button>
+    <button type="button" class="ff" data-f="other" aria-pressed="false">Other</button>
+  </div>
+  <ul id="list" tabindex="-1" aria-label="Matching pop-up cities"></ul>
+  <footer id="footer">
+    <p class="sources">Sources: xyz.city · edgecity.live · zuzalu.city · thouartofficial.com · 2023–2026</p>
+    <button type="button" id="submit-btn">Submit a pop-up city</button>
+  </footer>
+</aside>
+<button type="button" id="scrim" hidden aria-label="Close city list"></button>
+<main id="map-wrap">
+  <div id="map-toolbar">
+    <div class="toolbar-main">
+      <div id="toolbar-title-slot"></div>
+      <button type="button" id="mob-toggle" aria-expanded="false" aria-controls="sidebar">
+        <span class="hamburger" aria-hidden="true"></span>
+        <span>List</span>
+      </button>
+    </div>
+    <div id="toolbar-stats" aria-label="City counts">
+      <span id="t-shown">Loading</span>
+      <span class="stat stat-live"><span aria-hidden="true">● </span><span id="t-live">Live</span></span>
+      <span class="stat stat-up"><span aria-hidden="true">◆ </span><span id="t-up">Upcoming</span></span>
+      <span class="stat stat-past"><span aria-hidden="true">○ </span><span id="t-past">Past</span></span>
+    </div>
+  </div>
+  <div id="count-pill" aria-live="polite">Loading map…</div>
+  <p id="map-help" class="visually-hidden">When the map is focused, use the arrow keys to pan and plus or minus to zoom. Choose a marker to open its pop-up.</p>
+  <div id="map"></div>
+  <noscript>
+    <div class="noscript">
+      <p><strong>Pop-up Cities &amp; Zuzalu Ecosystem</strong> needs JavaScript to show the interactive map.</p>
+    </div>
+  </noscript>
+</main>
+</div>
+
+<div id="modal-overlay">
+  <div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-sub">
+    <div id="modal-header">
+      <div>
+        <h2 id="modal-title">Submit a pop-up city</h2>
+        <p id="modal-sub">Additions preview immediately on the map. We'll verify and merge them into the dataset.</p>
+      </div>
+      <button type="button" id="modal-close" aria-label="Close dialog">×</button>
+    </div>
+    <div id="modal-body">
+      <form id="submit-form" name="popup-city-submission" netlify netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="popup-city-submission">
+        <p style="display:none"><label>Don’t fill this out <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="form-row two-col">
+          <div class="field">
+            <label for="f-name">Name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" name="name" id="f-name" placeholder="Edge City Lanna" required autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="f-family">Network / family <span class="req" aria-hidden="true">*</span></label>
+            <select name="family" id="f-family" required>
+              <option value="">Select</option>
+              <option value="zuzalu">Zuzalu Ecosystem</option>
+              <option value="edge">Edge City</option>
+              <option value="mu">The Mu</option>
+              <option value="vitalia">Vitalia</option>
+              <option value="zanzalu">Zanzalu</option>
+              <option value="shanhai">ShanHaiWoo</option>
+              <option value="network">Network School</option>
+              <option value="other">Independent / Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row two-col">
+          <div class="field">
+            <label for="f-city">City <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" name="city" id="f-city" placeholder="Chiang Mai" required autocomplete="address-level2">
+          </div>
+          <div class="field">
+            <label for="f-country">Country <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" name="country" id="f-country" placeholder="Thailand" required autocomplete="country-name">
+          </div>
+        </div>
+        <div class="form-row">
+          <button type="button" id="geo-btn">Detect coordinates from city and country</button>
+          <span id="geo-status" role="status"></span>
+        </div>
+        <div class="form-row two-col">
+          <div class="field">
+            <label for="f-lat">Latitude <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" name="lat" id="f-lat" placeholder="18.7061" step="any" min="-90" max="90" required inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="f-lng">Longitude <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" name="lng" id="f-lng" placeholder="98.9817" step="any" min="-180" max="180" required inputmode="decimal">
+          </div>
+        </div>
+        <div class="form-row two-col">
+          <div class="field">
+            <label for="f-status">Status <span class="req" aria-hidden="true">*</span></label>
+            <select name="status" id="f-status" required>
+              <option value="">Select</option>
+              <option value="upcoming">Upcoming</option>
+              <option value="live">Live / ongoing</option>
+              <option value="past">Past</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-pax">Participants <span class="hint">estimate</span></label>
+            <input type="text" name="pax" id="f-pax" placeholder="100–500" autocomplete="off">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-dates">Dates</label>
+            <input type="text" name="dates" id="f-dates" placeholder="Jun 2 – Jun 29, 2025" autocomplete="off">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-themes">Themes <span class="hint">comma-separated</span></label>
+            <input type="text" name="themes" id="f-themes" placeholder="AI, longevity, governance, crypto" autocomplete="off">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="f-desc">Description <span class="req" aria-hidden="true">*</span></label>
+            <textarea name="desc" id="f-desc" rows="3" placeholder="One to three sentences about the pop-up, its focus, and what makes it distinct." required></textarea>
+          </div>
+        </div>
+        <div class="form-row two-col">
+          <div class="field">
+            <label for="f-url">Website URL</label>
+            <input type="url" name="url" id="f-url" placeholder="https://edgecity.live" autocomplete="url">
+          </div>
+          <div class="field">
+            <label for="f-email">Your email <span class="hint">optional</span></label>
+            <input type="email" name="email" id="f-email" placeholder="you@example.com" autocomplete="email">
+          </div>
+        </div>
+        <div id="form-actions">
+          <button type="button" class="btn-secondary" id="btn-cancel">Cancel</button>
+          <button type="button" class="btn-preview" id="btn-preview">Preview on map</button>
+          <button type="submit" class="btn-primary" id="btn-submit">Submit for review</button>
+        </div>
+      </form>
+      <div id="form-success" hidden>
+        <div id="success-icon" aria-hidden="true">✓</div>
+        <h2 id="success-title">Submitted</h2>
+        <p id="success-body">Your pop-up city has been sent for review and is showing as a preview pin on the map. We'll verify the details and add it to the dataset.</p>
+        <button type="button" class="btn-primary" id="btn-done" style="margin-top:20px;width:100%">Done</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+<script>
+const EVENTS = [
+
+// ═══════════════════════════ ARGENTINA ═══════════════════════════════════
+{name:"Zuzalu Montenegro (Original)",city:"Lustica Bay",country:"Montenegro",lat:42.3943,lng:18.6447,status:"past",family:"zuzalu",dates:"Mar 25 – May 25, 2023",pax:"200–700",desc:"The original. Vitalik Buterin's 2-month experiment in a bay resort — 200 core residents coworking, running longevity biotech tracks, cold plunges, and hacking zero-knowledge identity systems (Zupass). The event that seeded the entire pop-up city movement.",url:"https://zuzalu.city",themes:["longevity","crypto","AI","governance"]},
+
+{name:"ZuConnect Istanbul",city:"Istanbul",country:"Turkey",lat:41.0082,lng:28.9784,status:"past",family:"zuzalu",dates:"Oct 29 – Nov 11, 2023",pax:"300–400+",desc:"Second flagship Zuzalu event, timed alongside DevConnect. 300 full-time residents, quadratic funding round deployed, and expanded Zupass functionality. The event where the community voted to decentralize Zuzalu into independent pop-up villages.",url:"https://zuzalu.city",themes:["crypto","governance","AI"]},
+
+{name:"muBuenos Aires",city:"Buenos Aires",country:"Argentina",lat:-34.6037,lng:-58.3816,status:"past",family:"mu",dates:"Mar 15 – Apr 28, 2024",pax:"500–2500",desc:"Six-week dev-focused pop-up city for blockchain and cryptography builders in BA. Considered one of the largest Zuzalu derivatives, focusing on hardcore technical building and ZK cryptography.",url:"https://the-mu.xyz",themes:["crypto","tech","governance"]},
+
+{name:"Aleph de Verano",city:"Buenos Aires",country:"Argentina",lat:-34.6150,lng:-58.3900,status:"past",family:"other",dates:"Dec 9–20, 2024",pax:"500–2500",desc:"Two-week pop-up city hosted at Aleph Hub, bringing together builders, founders, and regulators to advance decentralized tech in Latin America. Part of the Crecimiento movement.",url:"https://crecimiento.build",themes:["crypto","governance","LATAM"]},
+
+{name:"Edge City Patagonia",city:"San Martín de los Andes",country:"Argentina",lat:-40.1572,lng:-71.3554,status:"past",family:"edge",dates:"Oct 18 – Nov 15, 2025",pax:"500–1000",desc:"Month-long popup village in a mountain Andean town emerging as the 'Silicon Valley of Patagonia.' Hundreds of frontier builders, researchers, and creatives exploring tech, science, nature, and social innovation. Anchored by 10–15 thematic residencies.",url:"https://www.edgecity.live/patagonia",themes:["science","tech","culture","governance"]},
+
+// ═══════════════════════════ AUSTRIA ═════════════════════════════════════
+{name:"Valley of the Commons",city:"Austrian Alps",country:"Austria",lat:47.6261,lng:13.7720,status:"upcoming",family:"other",dates:"Aug 24 – Sep 20, 2026",pax:"25–100",desc:"Four-week pop-up village in the Alps prototyping future living and governance. Hosted by the Commons Hub, exploring commons-based resource management and cooperative governance models in an Alpine setting.",url:"https://www.commons-hub.at",themes:["governance","culture","sustainability"]},
+
+// ═══════════════════════════ BHUTAN ══════════════════════════════════════
+{name:"Edge City Bhutan",city:"Thimphu",country:"Bhutan",lat:27.4716,lng:89.6386,status:"past",family:"edge",dates:"Sep 14–21, 2025",pax:"30",desc:"8-day Edge Expedition into Bhutan's Himalayan mountains — exploring consciousness, sustainability, civic plurality, and futurism with Bhutanese leaders, monks, and local innovators. 30 curated participants.",url:"https://www.edgecity.live",themes:["consciousness","governance","culture"]},
+
+// ═══════════════════════════ BRAZIL ══════════════════════════════════════
+{name:"Ipê Village I",city:"Florianópolis, Santa Catarina",country:"Brazil",lat:-27.5954,lng:-48.5480,status:"past",family:"other",dates:"Apr 22 – May 22, 2025",pax:"100–500",desc:"Brazil's first network-state pop-up village — a one-month experiment to prototype new governance, financial, education, and health systems using AI and blockchain in a subtropical coastal setting.",url:"https://www.ipe.city",themes:["AI","crypto","governance"]},
+
+{name:"Ipê Village II",city:"Florianópolis, Santa Catarina",country:"Brazil",lat:-27.5800,lng:-48.5350,status:"live",family:"other",dates:"Apr 6 – May 1, 2026",pax:"100–500",desc:"Second edition of Brazil's first pop-up village. Crypto meets real-world governance challenges in coastal Santa Catarina — using blockchain to tackle local civic problems.",url:"https://www.ipe.city",themes:["crypto","governance","tech"]},
+
+// ═══════════════════════════ CHINA ═══════════════════════════════════════
+{name:"ShanHaiWoo Beidahu",city:"Jilin",country:"China",lat:43.7000,lng:126.6000,status:"past",family:"shanhai",dates:"Aug 5–31, 2023",pax:"100–500",desc:"Early iteration of ShanHaiWoo — the pioneering Chinese Zuzalu-style pop-up, featuring the Shanhai Lecture Hall and resident-organized activities. A winter resort turned experimental community.",url:"https://www.shanhaiwoo.com",themes:["crypto","culture","tech"]},
+
+{name:"muShanghai",city:"Shanghai",country:"China",lat:31.2304,lng:121.4737,status:"upcoming",family:"mu",dates:"May 10 – Jun 6, 2026",pax:"500–2500",desc:"A month-long experience in the world's largest scaling engine. AI, Biotech, and Robotics convergence in Shanghai — the most ambitious Mu popup yet, attracting global builders to China's innovation capital.",url:"https://mushanghai.xyz",themes:["AI","biotech","robotics","crypto"]},
+
+// ═══════════════════════════ ETHIOPIA ════════════════════════════════════
+{name:"ETHiopia Pop-up",city:"Addis Ababa",country:"Ethiopia",lat:9.0320,lng:38.7498,status:"past",family:"other",dates:"Jan 21 – Feb 21, 2025",pax:"100–500",desc:"Month-long pop-up city in Addis Ababa uniting African Web3 builders, innovators, and changemakers around Ethereum and decentralized infrastructure. One of the first Zuzalu-style events in sub-Saharan Africa.",url:"https://mirror.xyz",themes:["crypto","governance","Africa","culture"]},
+
+// ═══════════════════════════ FRANCE ══════════════════════════════════════
+{name:"Oz City Cannes",city:"Cannes",country:"France",lat:43.5528,lng:7.0174,status:"past",family:"other",dates:"Jun 21–29, 2025",pax:"25–100",desc:"One-week pop-up city on the French Riviera for building, learning, and living at the edge of AI × Web3. Curated cohort of founders, researchers, and builders.",url:"https://www.theozcity.com",themes:["AI","crypto","tech"]},
+
+{name:"Revillage",city:"Montbard",country:"France",lat:47.6216,lng:4.3377,status:"upcoming",family:"other",dates:"Sep 1–30, 2026",pax:"25–100",desc:"Month-long pop-up city where families prototype living together in an existing historic village, collaborating with locals on rural revitalization. A family-first, intergenerational model.",url:"https://revillage.com",themes:["culture","governance","families"]},
+
+// ═══════════════════════════ GEORGIA (Country) ════════════════════════════
+{name:"ZuVillage Georgia",city:"Tusheti Mountains",country:"Georgia",lat:42.2700,lng:45.5000,status:"past",family:"zuzalu",dates:"Jul 20 – Aug 31, 2024",pax:"100–500",desc:"Two-month pop-up village guided by cypherpunk and d/acc (defensive acceleration) philosophies in the remote Caucasus mountains. Co-living, hackathons, and frontier research on AI safety, longevity, and decentralized governance.",url:"https://zuvillage-georgia.framer.website",themes:["AI","longevity","governance","cypherpunk"]},
+
+// ═══════════════════════════ GERMANY ═════════════════════════════════════
+{name:"Solana Startup Village Berlin",city:"Berlin",country:"Germany",lat:52.5200,lng:13.4050,status:"past",family:"other",dates:"Jun 12–17, 2025",pax:"500–2500",desc:"6-day immersive experience during Berlin Blockchain Week — founders, developers, investors, and creators collaborating and growing the Solana ecosystem. Part of the Colosseum hackathon orbit.",url:"https://superteam.fun",themes:["crypto","tech","business"]},
+
+{name:"ZuBerlin",city:"Berlin",country:"Germany",lat:52.5120,lng:13.3950,status:"past",family:"zuzalu",dates:"Jun 14–22, 2025",pax:"25–100",desc:"One-week immersive pop-up city in Berlin focused on decentralized governance, AI ethics, and cultural exchange. Workshops, community rituals, and deep discussions at the intersection of tech and culture.",url:"https://zuberlin.city",themes:["AI","governance","culture","crypto"]},
+
+{name:"Futura Camp",city:"Berlin (Funkhaus)",country:"Germany",lat:52.4919,lng:13.4820,status:"upcoming",family:"other",dates:"Jun 13–22, 2026",pax:"25–100",desc:"10-day curated pop-up residency at the legendary Funkhaus in Berlin — blending cutting-edge tech, co-living, and deep human connection around Ethereum and frontier internet culture.",url:"https://futura.camp",themes:["crypto","culture","tech"]},
+
+// ═══════════════════════════ GHANA ═══════════════════════════════════════
+{name:"muAccra",city:"Accra",country:"Ghana",lat:5.5600,lng:-0.2057,status:"past",family:"mu",dates:"Jun 9–22, 2024",pax:"100+",desc:"Groundbreaking 2-week developer pop-up gathering in Accra — the first Zuzalu-style event in West Africa. 100+ developers co-living, learning, and building blockchain projects. Launched careers and companies across the African crypto ecosystem.",url:"https://the-mu.xyz/blog/muaccra",themes:["crypto","Africa","tech","governance"]},
+
+// ═══════════════════════════ HONDURAS ════════════════════════════════════
+{name:"Vitalia 2024",city:"Próspera, Roatán",country:"Honduras",lat:16.3490,lng:-86.4840,status:"past",family:"vitalia",dates:"Jan 15 – Mar 31, 2024",pax:"200–500",desc:"Longevity-focused pop-up city in Próspera Special Economic Zone — a 3-month experiment with biohacking labs, Bryan Johnson and Aubrey de Grey as speakers, biomedical hackathons, FDA-exempt treatments, and the mission to 'make death optional.'",url:"https://vitalia.city",themes:["longevity","biotech","governance","crypto"]},
+
+{name:"Vitalia Summer 2024",city:"Próspera, Roatán",country:"Honduras",lat:16.3550,lng:-86.4800,status:"past",family:"vitalia",dates:"Jul 1–31, 2024",pax:"100+",desc:"Summer edition of Vitalia's longevity residency in Próspera. Continued building toward a permanent longevity city — focused on biotech startups, longevity science, and regulatory innovation in a unique special economic zone.",url:"https://vitalia.city",themes:["longevity","biotech","crypto"]},
+
+{name:"Infinita City 2025",city:"Próspera, Roatán",country:"Honduras",lat:16.3600,lng:-86.4750,status:"past",family:"vitalia",dates:"Jan 6 – Mar 3, 2025",pax:"500–2500",desc:"Two-month biotech and longevity founders' pop-up residency in Próspera. Expanded programming for frontier health science, biotech startups, and the emerging permanent longevity city.",url:"https://luma.com/infinita-roatan-2025",themes:["longevity","biotech","AI","crypto"]},
+
+// ═══════════════════════════ INDONESIA ═══════════════════════════════════
+{name:"Solana Temple Bali",city:"Bali",country:"Indonesia",lat:-8.4095,lng:115.1889,status:"past",family:"other",dates:"Nov 8 – Dec 6, 2024",pax:"100–500",desc:"Four-week wellness-first co-living residency in Bali combining daily wellness practices, workshops, and performance tracking for Web3 founders. Unique blend of Balinese culture, biohacking, and onchain building.",url:"https://www.solanatemple.xyz",themes:["crypto","wellness","tech"]},
+
+// ═══════════════════════════ ITALY ═══════════════════════════════════════
+{name:"Digitalia",city:"Ascoli Piceno",country:"Italy",lat:42.8535,lng:13.5748,status:"past",family:"other",dates:"Sep 14 – Oct 14, 2024",pax:"100–500",desc:"Month-long experimental pop-up village in a medieval Italian hill town — a co-living cohort and public events prototyping an Italian node of the network state focused on digital innovation and community governance.",url:"https://digitalia.city",themes:["crypto","culture","governance","tech"]},
+
+// ═══════════════════════════ JAPAN ═══════════════════════════════════════
+{name:"Startup Village Tokyo",city:"Tokyo",country:"Japan",lat:35.6762,lng:139.6503,status:"past",family:"other",dates:"Aug 18–29, 2025",pax:"25–100",desc:"Two-week intensive coworking and mentorship program for Solana-focused founders in Tokyo, preparing teams for the Colosseum global hackathon. Part of Superteam Japan's builder ecosystem.",url:"https://superteamjp.fun",themes:["crypto","tech","business"]},
+
+// ═══════════════════════════ KENYA ═══════════════════════════════════════
+{name:"EthSafari",city:"Kilifi",country:"Kenya",lat:-3.6290,lng:39.8493,status:"past",family:"other",dates:"Sep 2023",pax:"200+",desc:"Annual gathering of Ethereum builders on the Kenyan coast at Kilifi — combining Africa's growing crypto ecosystem with ocean-side coworking and community building. Inspired Vitalik's Africa tour and subsequent African Zuzalu-style events.",url:"https://ethsafari.xyz",themes:["crypto","Africa","culture"]},
+
+{name:"ZuAfrique 2.0",city:"Kilifi",country:"Kenya",lat:-3.6290,lng:39.8493,status:"live",family:"zuzalu",dates:"Apr 12 – May 3, 2026",pax:"100–500",desc:"ZuVillage-style pop-up in Kilifi for builders and innovators advancing Africa's largest onchain movement through co-living, workshops, and community events. Second edition of pan-African Zuzalu affiliate.",url:"https://zuafrique.com",themes:["crypto","Africa","culture","governance"]},
+
+// ═══════════════════════════ MALAYSIA ════════════════════════════════════
+{name:"Network School (Forest City)",city:"Forest City, Johor",country:"Malaysia",lat:1.4390,lng:103.5997,status:"live",family:"network",dates:"Sep 2024 – ongoing",pax:"270–350",desc:"Balaji Srinivasan and Donovan Sung's permanent-ish startup society in a Chinese ghost city 20 min from Singapore. 350+ tech/crypto residents in rolling 90-day cohorts. Hosted Solana Superteam Ignition residency, Monad Founder Residency, and Bryan Johnson health lectures. $1,500/month.",url:"https://ns.com",themes:["network state","crypto","AI","startups"]},
+
+{name:"Solana Network State at Network School",city:"Forest City, Johor",country:"Malaysia",lat:1.4450,lng:103.6010,status:"live",family:"network",dates:"Apr 1 – May 15, 2026",pax:"100–500",desc:"5-week Build Station at Network School for Solana Colosseum Hackathon — bringing together builders, founders, and developers in the Forest City campus to ship projects during the hackathon cycle.",url:"https://ns.com",themes:["crypto","tech","AI"]},
+
+// ═══════════════════════════ MONTENEGRO ══════════════════════════════════
+// Already listed as first entry above
+
+// ═══════════════════════════ SERBIA ══════════════════════════════════════
+{name:"Liberland deSci & deSpace",city:"Apatin",country:"Serbia",lat:45.6733,lng:18.9857,status:"past",family:"other",dates:"Apr 14 – May 11, 2025",pax:"25–100",desc:"Month-long pop-up city dedicated to decentralized science (deSci), space exploration (deSpace), longevity, and parallel societies — hosted in Liberland's physical territory on the Danube between Serbia and Croatia.",url:"https://liberland.org",themes:["deSci","longevity","governance","crypto"]},
+
+// ═══════════════════════════ SRI LANKA ═══════════════════════════════════
+{name:"Forma Sri Lanka",city:"Ahangama",country:"Sri Lanka",lat:5.9930,lng:80.3576,status:"past",family:"other",dates:"Mar 21 – Apr 4, 2025",pax:"100–500",desc:"Two-week pop-up village for values-aligned internet talent from the Solana community — surf coast of Sri Lanka as the backdrop. Focused on community, building, and connection beyond screen-time.",url:"https://forma.city",themes:["crypto","culture","tech"]},
+
+// ═══════════════════════════ SWITZERLAND ═════════════════════════════════
+{name:"Zuitzerland v0.1",city:"Interlaken",country:"Switzerland",lat:46.6863,lng:7.8632,status:"past",family:"zuzalu",dates:"Sep 1–10, 2024",pax:"25–100",desc:"Zuzalu-inspired pop-up in the Swiss Alps — prototyping d/acc leadership and societal models inspired by Switzerland's centuries of direct democracy, federalism, and multi-linguistic governance.",url:"https://x.com/zuitzerland",themes:["governance","tech","culture","crypto"]},
+
+// ═══════════════════════════ TAIWAN ══════════════════════════════════════
+{name:"ZuTaipei",city:"Taipei",country:"Taiwan",lat:25.0330,lng:121.5654,status:"past",family:"zuzalu",dates:"2024",pax:"100+",desc:"Plural pop-up city adapting the Zuzalu model for an East Asian context — Taipei's vibrant democracy and tech culture as the ideal backdrop for experimenting with governance and d/acc technology.",url:"https://zuzalu.city",themes:["AI","governance","crypto","culture"]},
+
+// ═══════════════════════════ TANZANIA ════════════════════════════════════
+{name:"Zanzalu 1.0",city:"Fumba Town, Zanzibar",country:"Tanzania",lat:-6.3700,lng:39.1956,status:"past",family:"zanzalu",dates:"May 15 – Jun 21, 2024",pax:"100–500",desc:"Five weeks in Zanzibar's Fumba Town — participants running workshops on urban development, experimental governance, Web3, and cultural change. The first major African pop-up city in the Zuzalu lineage.",url:"https://zanzalu.org",themes:["governance","culture","crypto","Africa"]},
+
+{name:"Zanzalu 2.0",city:"Fumba Town, Zanzibar",country:"Tanzania",lat:-6.3750,lng:39.1980,status:"past",family:"zanzalu",dates:"Jul 19 – Aug 1, 2025",pax:"500–2500",desc:"Two-week second edition in Fumba Town, catalyzing an East African innovation ecosystem through workshops, hackathons, and community building. Grown significantly from the inaugural edition.",url:"https://zanzalu.org",themes:["crypto","culture","governance","Africa"]},
+
+{name:"Zanzalu 3.0",city:"Fumba Town, Zanzibar",country:"Tanzania",lat:-6.3800,lng:39.2000,status:"upcoming",family:"zanzalu",dates:"Jul 25 – Aug 14, 2026",pax:"500–2500",desc:"Third edition of Zanzibar's pop-up city — bringing entrepreneurs, technologists, investors, and thinkers committed to accelerating growth across Africa. A multi-week town dedicated to onchain African futures.",url:"https://zanzalu.org",themes:["crypto","governance","Africa","culture"]},
+
+// ═══════════════════════════ THAILAND ════════════════════════════════════
+{name:"WAMO 2023",city:"Chiang Mai",country:"Thailand",lat:18.7061,lng:98.9817,status:"past",family:"other",dates:"Dec 16, 2023 – Jan 1, 2024",pax:"100–500",desc:"17-day experimental prototype society in Chiang Mai — Wamians co-created theme camps exploring humanistic futurism across Web3, AI, art, and community living. One of the first Chiang Mai pop-ups.",url:"https://wamotopia.love",themes:["culture","crypto","AI","governance"]},
+
+{name:"IslandDAO Koh Samui",city:"Koh Samui",country:"Thailand",lat:9.5120,lng:100.0136,status:"past",family:"other",dates:"Sep 25 – Oct 25, 2024",pax:"100–500",desc:"Month-long co-working retreat for Solana builders with 'Koh Solana' programming in tropical Thailand. Merged island living with serious blockchain development and community governance experiments.",url:"https://islanddao.org",themes:["crypto","tech","governance"]},
+
+{name:"ShanHaiWoo Chiang Mai",city:"Chiang Mai",country:"Thailand",lat:18.7100,lng:98.9850,status:"past",family:"shanhai",dates:"Sep 30 – Nov 10, 2024",pax:"100–500",desc:"Multi-week interdisciplinary retreat where Web3 innovators, AI researchers, biologists, humanists, and artists converge for intellectual pursuits and creative exploration. The second ShanHaiWoo, expanding beyond China.",url:"https://www.shanhaiwoo.com",themes:["AI","crypto","culture","science"]},
+
+{name:"MegaZu",city:"Chiang Mai",country:"Thailand",lat:18.7050,lng:98.9900,status:"past",family:"zuzalu",dates:"Oct 7 – Nov 7, 2024",pax:"25–100",desc:"Month-long pop-up village for 50 Ethereum dapps builders co-created by EigenLayer and MegaETH Labs. A focused technical cohort building the next layer of Ethereum infrastructure.",url:"https://x.com/eigenlayer",themes:["crypto","tech"]},
+
+{name:"Chiang Mai Tech City (H.E.R. DAO)",city:"Chiang Mai",country:"Thailand",lat:18.7150,lng:98.9750,status:"past",family:"other",dates:"Oct 7 – Nov 5, 2024",pax:"100–500",desc:"Month-long tech city residency for women developers organized by H.E.R. DAO as part of their Road to DevCon program. Pioneering gender-inclusive pop-up city format.",url:"https://www.her-dao.xyz",themes:["crypto","tech","gender equity"]},
+
+{name:"Edge City Lanna",city:"Chiang Mai",country:"Thailand",lat:18.7200,lng:98.9700,status:"past",family:"edge",dates:"Oct 10 – Nov 10, 2024",pax:"500–2500",desc:"Month-long Edge City pop-up in Thailand's cultural capital — focused on building, health, and human flourishing. Hub of the 'Chiang Mai Archipelago' of simultaneous pop-up cities that made October 2024 a watershed moment.",url:"https://www.edgecity.live/lanna",themes:["science","tech","culture","health"]},
+
+{name:"Web3 Village Chiang Mai",city:"Chiang Mai",country:"Thailand",lat:18.7250,lng:98.9650,status:"past",family:"other",dates:"Oct 21–30, 2024",pax:"500–2500",desc:"10-day pop-up village community event for Web3 builders, creators, and innovators during the Chiang Mai Archipelago peak. Part of the simultaneous multi-village ecosystem.",url:"https://www.web3villages.com",themes:["crypto","culture","tech"]},
+
+{name:"ZuGarden Bangkok",city:"Bangkok",country:"Thailand",lat:13.7563,lng:100.5018,status:"past",family:"zuzalu",dates:"Nov 10–30, 2024",pax:"25–100",desc:"Three-week immersive Zuzalu-style pop-up in Bangkok during DevCon week for focused collaboration among Web3 innovators. An urban pop-up city in the megacity, coinciding with Ethereum's DevCon SEA.",url:"https://www.zu.garden",themes:["crypto","governance","culture"]},
+
+{name:"ZuThailand (Pattaya)",city:"Pattaya",country:"Thailand",lat:12.9236,lng:100.8825,status:"past",family:"zuzalu",dates:"Nov – Dec 2024",pax:"100+",desc:"Month-long Zuzalu-style village in Pattaya — one of the final events in the 2024 Southeast Asian pop-up city season, supported by IOSG Ventures. Focused on consumer crypto, applied cryptography, and pop-up city infrastructure.",url:"https://dorahacks.io/hackathon/zuthai",themes:["crypto","tech","governance"]},
+
+// ═══════════════════════════ TURKEY ══════════════════════════════════════
+// ZuConnect listed above
+
+// ═══════════════════════════ UAE ═════════════════════════════════════════
+{name:"Arrayah Chapter 1",city:"Dubai",country:"UAE",lat:25.2048,lng:55.2708,status:"past",family:"other",dates:"Aug 4 – Sep 4, 2024",pax:"0–25",desc:"One-month residency program in Dubai for 15 builders — launching the Arrayah network state. Intimate founding-scale experiment using the UAE's crypto-friendly environment as a launchpad.",url:"https://luma.com/wkxci6od",themes:["crypto","tech","governance"]},
+
+// ═══════════════════════════ UNITED STATES ═══════════════════════════════
+{name:"Edge City Denver",city:"Denver, CO",country:"United States",lat:39.7392,lng:-104.9903,status:"past",family:"edge",dates:"Feb 26 – Mar 3, 2024",pax:"3000+",desc:"Week-long gathering during ETHDenver with Stanford Blockchain and Uniswap Foundation — soft launch of the popup village concept to the broader Ethereum community. 3,000 participants.",url:"https://www.edgecity.live",themes:["crypto","governance","AI","science"]},
+
+{name:"Edge Esmeralda 2024",city:"Healdsburg, CA",country:"United States",lat:38.6102,lng:-122.8697,status:"past",family:"edge",dates:"Jun 2–29, 2024",pax:"1300",desc:"Inaugural monthlong popup village in Northern California wine country. 1,300 visitors, 300 full-time residents, 25 emergent programs. Exposed the SF community to the popup movement and seeded projects in AI, longevity, governance, and culture.",url:"https://www.edgeesmeralda.com",themes:["science","tech","culture","health","longevity"]},
+
+{name:"Network Society Camp",city:"Austin, TX",country:"United States",lat:30.2672,lng:-97.7431,status:"past",family:"other",dates:"Oct 11–14, 2024",pax:"100+",desc:"Short-form network state gathering in Austin — focused on startup societies, alternative governance, and crypto-based community building. Part of the Texas decentralization ecosystem.",url:"https://networksociety.camp",themes:["governance","crypto","network states"]},
+
+{name:"Ârc Austin",city:"Austin, TX",country:"United States",lat:30.2750,lng:-97.7350,status:"past",family:"other",dates:"Mar 2–30, 2025",pax:"500–2500",desc:"Month-long pop-up city in downtown Austin providing co-living and co-working for builders around AI, longevity, and governance. Concurrent with SXSW — tapping into Austin's emerging role as a network state hub.",url:"https://luma.com/m3jfo6b6",themes:["AI","longevity","governance","crypto"]},
+
+{name:"Edge City Austin 2025",city:"Austin, TX",country:"United States",lat:30.2600,lng:-97.7480,status:"past",family:"edge",dates:"Mar 2–7, 2025",pax:"500+",desc:"Six-day unconference the week before SXSW 2025 — a microcosm of Edge City focused on frontier tech for human flourishing. Meaningful connection, default-healthy living, and techno-optimistic collaboration.",url:"https://www.edgecity.live",themes:["science","tech","culture","health"]},
+
+{name:"Edge Esmeralda 2025",city:"Healdsburg, CA",country:"United States",lat:38.6150,lng:-122.8750,status:"past",family:"edge",dates:"May 24 – Jun 21, 2025",pax:"1300+",desc:"Second edition of the flagship month-long popup village in Northern California. 1,300+ visitors, 300+ full-time residents from 60+ countries. Neuroscience experiments, solar-powered data centers, community currencies, biotech startups launched.",url:"https://www.edgeesmeralda.com",themes:["science","tech","culture","health","longevity"]},
+
+{name:"Edge Esmeralda 2026",city:"Healdsburg, CA",country:"United States",lat:38.6200,lng:-122.8800,status:"upcoming",family:"edge",dates:"May 30 – Jun 27, 2026",pax:"500–2500",desc:"Third edition of the month-long popup village in Sonoma County, prototyping a permanent new town (Esmeralda) nearby. Building on two years of community experimentation at the frontier of science, technology, and culture.",url:"https://www.edgeesmeralda.com",themes:["science","tech","culture","health"]},
+
+// ═══════════════════════════ VIETNAM ═════════════════════════════════════
+{name:"Web3 Village Hoi An",city:"Hoi An",country:"Vietnam",lat:15.8801,lng:108.3380,status:"past",family:"other",dates:"Oct 24–30, 2023",pax:"100–500",desc:"One-week pop-up village event for Web3 builders in the UNESCO World Heritage city of Hoi An. Workshops, co-living, and community building in one of Vietnam's most culturally rich settings.",url:"https://www.web3villages.com",themes:["crypto","culture","tech"]},
+
+{name:"Proof of Retreat #1",city:"Bình Thuận",country:"Vietnam",lat:10.9289,lng:108.1021,status:"past",family:"zuzalu",dates:"Jan 7 – Mar 7, 2024",pax:"25–100",desc:"Three-month self-custodial camp on Vietnam's coast for Zupeople and Web3 nomads — intentional off-grid living merged with serious blockchain building and longevity experiments.",url:"https://boogaav.notion.site",themes:["crypto","longevity","culture","governance"]},
+
+];
+
+const FAMILY_COLOR = {
+  zuzalu: "#b47eff", edge: "#00d4ff", mu: "#ff5e8a",
+  vitalia: "#00e676", zanzalu: "#ffd600", shanhai: "#ff7043",
+  network: "#4fc3f7", other: "#7b9fff",
+};
+const FAMILY_LABEL = {
+  zuzalu: "Zuzalu Ecosystem", edge: "Edge City", mu: "The Mu",
+  vitalia: "Vitalia", zanzalu: "Zanzalu", shanhai: "ShanHaiWoo",
+  network: "Network School", other: "Independent",
+};
+const INK = ["zuzalu", "edge", "mu", "vitalia", "zanzalu", "shanhai", "network", "other"];
+
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const mobileQuery = window.matchMedia("(max-width: 760px)");
+function prefersReducedMotion() { return motionQuery.matches; }
+function isMobile() { return mobileQuery.matches; }
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[ch]));
+}
+
+function familyKey(family) {
+  return INK.includes(family) ? family : "other";
+}
+
+function pulseSVG(color, status) {
+  const shell = `<circle cx="14" cy="14" r="9.2" fill="#ffffff" stroke="#1a2240" stroke-width="1.75"/>`;
+  let glyph = "";
+  if (status === "live") {
+    glyph = `<circle cx="14" cy="14" r="6" fill="${color}" stroke="#1a2240" stroke-width="1.25"/><circle cx="14" cy="14" r="2.1" fill="#ffffff" stroke="#1a2240" stroke-width="1"/>`;
+  } else if (status === "upcoming") {
+    glyph = `<circle cx="14" cy="14" r="5.4" fill="none" stroke="#1a2240" stroke-width="1.5" stroke-dasharray="2.4 2.1"/><circle cx="14" cy="14" r="2.3" fill="${color}" stroke="#1a2240" stroke-width="1"/>`;
+  } else {
+    glyph = `<circle cx="14" cy="14" r="2.5" fill="${color}" stroke="#1a2240" stroke-width="1.25"/>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">${shell}${glyph}</svg>`;
+}
+
+function makeIcon(d) {
+  const color = FAMILY_COLOR[d.family] || FAMILY_COLOR.other;
+  const label = `${d.name}, ${d.city}, ${d.country}, ${d.status}`;
+  return L.divIcon({
+    html: `${pulseSVG(color, d.status)}<span class="visually-hidden">${escapeHtml(label)}</span>`,
+    className: "pin",
+    iconSize: [28, 28],
+    iconAnchor: [14, 14],
+    popupAnchor: [0, -16],
+  });
+}
+
+function statusBadge(status) {
+  const spec = {
+    live: ["s-live", "●", "Live"],
+    upcoming: ["s-upcoming", "◆", "Upcoming"],
+    past: ["s-past", "○", "Past"],
+  }[status] || ["s-past", "○", "Past"];
+  return `<span class="li-status ${spec[0]}"><span aria-hidden="true">${spec[1]} </span>${spec[2]}</span>`;
+}
+
+function externalLink(url, name) {
+  if (!url) return "";
+  let href = "";
+  try {
+    const parsed = new URL(url, window.location.href);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+    href = parsed.href;
+  } catch (_) {
+    return "";
+  }
+  return `<a class="pop-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">Website<span class="visually-hidden"> for ${escapeHtml(name)}</span></a>`;
+}
+
+function popupHTML(d) {
+  const key = familyKey(d.family);
+  const label = FAMILY_LABEL[d.family] || FAMILY_LABEL.other;
+  const themes = (d.themes || []).slice(0, 3).map((theme) =>
+    `<span class="pop-tag tag-theme">${escapeHtml(theme)}</span>`
+  ).join("");
+  const when = d.dates ? escapeHtml(d.dates) : "";
+  const pax = d.pax ? ` · ${escapeHtml(d.pax)}` : "";
+  return `
+    <p class="pop-kicker chip chip-${key}">${escapeHtml(label)}</p>
+    <p class="pop-name">${escapeHtml(d.name)}</p>
+    <p class="pop-loc">${escapeHtml(d.city)}, ${escapeHtml(d.country)}</p>
+    <p class="pop-dates">${when}${pax}</p>
+    <p class="pop-desc">${escapeHtml(d.desc || "")}</p>
+    <div class="pop-meta">
+      ${statusBadge(d.status)}
+      ${themes}
+      ${externalLink(d.url, d.name)}
+    </div>`;
+}
+
+const map = L.map("map", {
+  center: [22, 20],
+  zoom: 3,
+  maxZoom: 16,
+  zoomControl: true,
+  attributionControl: true,
+  scrollWheelZoom: true,
+  zoomAnimation: !prefersReducedMotion(),
+  fadeAnimation: !prefersReducedMotion(),
+  markerZoomAnimation: !prefersReducedMotion(),
+});
+map.getContainer().setAttribute("aria-label", "World map of pop-up cities");
+map.getContainer().setAttribute("aria-describedby", "map-help");
+
+const baseAttribution = '&copy; <a href="https://www.esri.com/" rel="noopener noreferrer">Esri</a>, HERE, Garmin, FAO, NOAA, USGS, &copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap</a>';
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 16,
+  attribution: baseAttribution,
+}).addTo(map);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 16,
+}).addTo(map);
+
+const cluster = L.markerClusterGroup({
+  maxClusterRadius: 40,
+  animate: !prefersReducedMotion(),
+  animateAddingMarkers: !prefersReducedMotion(),
+  iconCreateFunction: (group) => {
+    const count = group.getChildCount();
+    return L.divIcon({
+      html: `<div class="mc-inner"><span class="visually-hidden">${count} pop-up cities</span><span aria-hidden="true">${count}</span></div>`,
+      className: "mc-outer",
+      iconSize: [40, 40],
+    });
+  },
+});
+
+const markers = EVENTS.map((d, i) => {
+  const marker = L.marker([d.lat, d.lng], {
+    icon: makeIcon(d),
+    title: `${d.name} — ${d.city}, ${d.country}`,
+    keyboard: true,
+    riseOnHover: true,
+  });
+  marker.bindPopup(popupHTML(d), {
+    className: "cpop",
+    maxWidth: 320,
+    autoPanPaddingTopLeft: [20, 120],
+    autoPanPaddingBottomRight: [20, 24],
+  });
+  marker._idx = i;
+  marker.on("popupopen", () => highlightListItem(i));
+  return marker;
+});
+map.addLayer(cluster);
+
+let fStatus = "all";
+let fFamily = "all";
+let fSearch = "";
+let modalReturnFocus = null;
+let previewMarker = null;
+
+function updateStats() {
+  const live = EVENTS.filter((e) => e.status === "live").length;
+  const up = EVENTS.filter((e) => e.status === "upcoming").length;
+  const past = EVENTS.filter((e) => e.status === "past").length;
+  document.getElementById("s-live").textContent = `${live} live`;
+  document.getElementById("s-up").textContent = `${up} upcoming`;
+  document.getElementById("s-past").textContent = `${past} past`;
+  document.getElementById("t-live").textContent = `${live} live`;
+  document.getElementById("t-up").textContent = `${up} upcoming`;
+  document.getElementById("t-past").textContent = `${past} past`;
+}
+
+function highlightListItem(index) {
+  document.querySelectorAll(".li-btn").forEach((el) => {
+    el.classList.remove("active");
+    el.removeAttribute("aria-current");
+  });
+  const btn = document.querySelector(`.li-btn[data-idx="${index}"]`);
+  if (!btn) return;
+  btn.classList.add("active");
+  btn.setAttribute("aria-current", "true");
+  const list = document.getElementById("list");
+  const delta = btn.getBoundingClientRect().top - list.getBoundingClientRect().top;
+  if (delta < 0 || delta > list.clientHeight - btn.offsetHeight) {
+    list.scrollTop += delta - 8;
+  }
+}
+
+function focusEvent(index) {
+  const marker = markers[index];
+  const reveal = () => {
+    const popup = marker.getPopup();
+    const padTop = isMobile() ? 124 : 20;
+    popup.options.maxWidth = Math.min(320, window.innerWidth - 36);
+    popup.options.autoPanPaddingTopLeft = [16, padTop];
+    popup.options.autoPanPaddingBottomRight = [16, 32];
+    cluster.zoomToShowLayer(marker, () => {
+      marker.openPopup();
+      highlightListItem(index);
+    });
+  };
+  const sidebar = document.getElementById("sidebar");
+  if (isMobile() && sidebar.classList.contains("open")) {
+    let started = false;
+    const done = (event) => {
+      if (event && event.target !== sidebar) return;
+      if (started) return;
+      started = true;
+      sidebar.removeEventListener("transitionend", done);
+      reveal();
+    };
+    sidebar.addEventListener("transitionend", done);
+    closeSidebar({ restoreFocus: false });
+    setTimeout(done, 320);
+    return;
+  }
+  reveal();
+}
+
+function render() {
+  map.closePopup();
+  cluster.clearLayers();
+  const listEl = document.getElementById("list");
+  listEl.replaceChildren();
+  let shown = 0;
+  const query = fSearch.toLowerCase().trim();
+
+  EVENTS.forEach((d, i) => {
+    const statusOk = fStatus === "all" || d.status === fStatus;
+    const familyOk = fFamily === "all" || d.family === fFamily;
+    const haystack = [
+      d.name, d.city, d.country, d.desc, ...(d.themes || []),
+    ].join(" ").toLowerCase();
+    if (!statusOk || !familyOk || (query && !haystack.includes(query))) return;
+
+    cluster.addLayer(markers[i]);
+    shown += 1;
+    const key = familyKey(d.family);
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `li-btn ink-${key}`;
+    btn.dataset.idx = String(i);
+    btn.innerHTML = `
+      <div class="li-name">${escapeHtml(d.name)}</div>
+      <div class="li-loc">${escapeHtml(d.city)} · ${escapeHtml(d.country)}</div>
+      <div class="li-bottom">
+        ${statusBadge(d.status)}
+        <span class="chip chip-${key}">${escapeHtml(FAMILY_LABEL[d.family] || FAMILY_LABEL.other)}</span>
+        <span class="li-dates">${escapeHtml(d.dates || "")}</span>
+      </div>`;
+    btn.addEventListener("click", () => focusEvent(i, btn));
+    li.appendChild(btn);
+    listEl.appendChild(li);
+  });
+
+  if (!shown) {
+    const li = document.createElement("li");
+    li.className = "empty";
+    li.textContent = "No pop-up cities match these filters.";
+    listEl.appendChild(li);
+  }
+
+  const summary = `${shown} of ${EVENTS.length} pop-up cities`;
+  document.getElementById("count-pill").textContent = summary;
+  document.getElementById("t-shown").innerHTML =
+    `<span aria-hidden="true">${shown} shown</span><span class="visually-hidden">${summary}</span>`;
+  listEl.scrollTop = 0;
+  if (didInitialRender) revealResults();
+  didInitialRender = true;
+}
+
+let didInitialRender = false;
+
+function revealResults() {
+  const layers = cluster.getLayers();
+  if (!layers.length || !map.getSize().x) return;
+  const view = map.getBounds();
+  const visible = layers.some((layer) => view.contains(layer.getLatLng()));
+  if (visible) return;
+  const bounds = L.latLngBounds(layers.map((layer) => layer.getLatLng()));
+  map.fitBounds(bounds.pad(0.35), {
+    animate: !prefersReducedMotion(),
+    maxZoom: layers.length === 1 ? 8 : 5,
+    padding: [28, 28],
+  });
+}
+
+function setPressed(selector, active) {
+  document.querySelectorAll(selector).forEach((el) => {
+    const on = el === active;
+    el.classList.toggle("active", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+function placeTitle() {
+  const title = document.getElementById("page-title");
+  const mobileClosed = isMobile() && !document.getElementById("sidebar").classList.contains("open");
+  const slot = document.getElementById(mobileClosed ? "toolbar-title-slot" : "sidebar-title-slot");
+  if (title.parentElement !== slot) slot.prepend(title);
+}
+
+function syncDrawer() {
+  const sidebar = document.getElementById("sidebar");
+  const open = sidebar.classList.contains("open");
+  const mobile = isMobile();
+  const toggle = document.getElementById("mob-toggle");
+  const scrim = document.getElementById("scrim");
+  document.getElementById("app").classList.toggle("drawer-open", mobile && open);
+  sidebar.inert = mobile && !open;
+  scrim.hidden = !(mobile && open);
+  toggle.setAttribute("aria-expanded", mobile && open ? "true" : "false");
+  document.getElementById("count-pill").setAttribute("aria-live", mobile ? "off" : "polite");
+  document.getElementById("t-shown").setAttribute("aria-live", mobile ? "polite" : "off");
+  placeTitle();
+}
+
+function openSidebar() {
+  document.getElementById("sidebar").classList.add("open");
+  syncDrawer();
+  document.getElementById("search").focus();
+}
+
+function closeSidebar(options = {}) {
+  document.getElementById("sidebar").classList.remove("open");
+  syncDrawer();
+  if (options.restoreFocus !== false && isMobile()) {
+    document.getElementById("mob-toggle").focus();
+  }
+}
+
+function focusable(root) {
+  return [...root.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled])')]
+    .filter((el) => el.tabIndex !== -1 && el.getClientRects().length > 0);
+}
+
+function openModal() {
+  modalReturnFocus = document.activeElement;
+  const overlay = document.getElementById("modal-overlay");
+  document.getElementById("submit-form").hidden = false;
+  document.getElementById("form-success").hidden = true;
+  document.getElementById("modal").setAttribute("aria-labelledby", "modal-title");
+  document.getElementById("modal").setAttribute("aria-describedby", "modal-sub");
+  overlay.classList.add("open");
+  document.getElementById("app").inert = true;
+  requestAnimationFrame(() => document.getElementById("f-name").focus());
+}
+
+function closeModal() {
+  const overlay = document.getElementById("modal-overlay");
+  if (!overlay.classList.contains("open")) return;
+  overlay.classList.remove("open");
+  document.getElementById("app").inert = false;
+  const back = modalReturnFocus;
+  modalReturnFocus = null;
+  if (back && typeof back.focus === "function") back.focus();
+}
+
+function showSuccess() {
+  document.getElementById("submit-form").hidden = true;
+  document.getElementById("form-success").hidden = false;
+  document.getElementById("modal").setAttribute("aria-labelledby", "success-title");
+  document.getElementById("modal").removeAttribute("aria-describedby");
+  document.getElementById("modal-overlay").classList.add("open");
+  document.getElementById("app").inert = true;
+  document.getElementById("btn-done").focus();
+}
+
+function setGeoStatus(msg, type) {
+  const el = document.getElementById("geo-status");
+  el.textContent = msg;
+  el.style.color = type === "ok" ? "var(--vitalia)" : type === "warn" ? "var(--upcoming)" : "var(--text-dim)";
+}
+
+async function geocode() {
+  const city = document.getElementById("f-city").value.trim();
+  const country = document.getElementById("f-country").value.trim();
+  const btn = document.getElementById("geo-btn");
+  if (!city || !country) {
+    setGeoStatus("Enter a city and country first.", "warn");
+    return;
+  }
+  btn.disabled = true;
+  setGeoStatus("Searching…", "info");
+  try {
+    const q = encodeURIComponent(`${city}, ${country}`);
+    const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${q}&format=json&limit=1`, {
+      headers: { "Accept-Language": "en" },
+    });
+    if (!res.ok) throw new Error("geocode failed");
+    const data = await res.json();
+    if (!data.length) {
+      setGeoStatus("Location not found. Enter coordinates manually.", "warn");
+      return;
+    }
+    document.getElementById("f-lat").value = Number.parseFloat(data[0].lat).toFixed(4);
+    document.getElementById("f-lng").value = Number.parseFloat(data[0].lon).toFixed(4);
+    const shortName = String(data[0].display_name || "").split(",").slice(0, 2).join(",");
+    setGeoStatus(`Found: ${shortName}`, "ok");
+  } catch (_) {
+    setGeoStatus("Geocoding failed. Enter coordinates manually.", "warn");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function previewPin(options = {}) {
+  const lat = Number.parseFloat(document.getElementById("f-lat").value);
+  const lng = Number.parseFloat(document.getElementById("f-lng").value);
+  const name = document.getElementById("f-name").value.trim() || "New pop-up city";
+  const city = document.getElementById("f-city").value.trim();
+  const country = document.getElementById("f-country").value.trim();
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+    setGeoStatus("Use auto-detect or enter valid coordinates first.", "warn");
+    return false;
+  }
+  if (previewMarker) previewMarker.remove();
+  const icon = L.divIcon({
+    html: `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" class="preview-marker" aria-hidden="true">
+      <circle cx="16" cy="16" r="12" fill="#ffffff" stroke="#1a2240" stroke-width="2"/>
+      <circle cx="16" cy="16" r="6" fill="#2a5bd7" stroke="#1a2240" stroke-width="1.25"/>
+      <circle cx="16" cy="16" r="2" fill="#ffffff"/>
+    </svg>`,
+    className: "",
+    iconSize: [32, 32],
+    iconAnchor: [16, 16],
+    popupAnchor: [0, -18],
+  });
+  previewMarker = L.marker([lat, lng], {
+    icon,
+    title: `${name} preview`,
+    keyboard: true,
+    zIndexOffset: 1000,
+  }).bindPopup(`
+      <p class="pop-name">${escapeHtml(name)} <span class="pop-loc">(preview)</span></p>
+      <p class="pop-loc">${escapeHtml(city)}${country ? ", " + escapeHtml(country) : ""}</p>
+      <p class="pop-desc">This pin is a local preview. Submit the form to send it for review.</p>
+    `, { className: "cpop", maxWidth: 280 }).addTo(map);
+  map.setView([lat, lng], 8, { animate: !prefersReducedMotion() });
+  previewMarker.openPopup();
+  if (!options.keepOpen) closeModal();
+  return true;
+}
+
+document.querySelectorAll(".sf").forEach((btn) => btn.addEventListener("click", () => {
+  setPressed(".sf", btn);
+  fStatus = btn.dataset.s;
+  render();
+}));
+document.querySelectorAll(".ff").forEach((btn) => btn.addEventListener("click", () => {
+  setPressed(".ff", btn);
+  fFamily = btn.dataset.f;
+  render();
+}));
+document.getElementById("search").addEventListener("input", (e) => {
+  fSearch = e.target.value;
+  render();
+});
+document.getElementById("search").addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && e.currentTarget.value) {
+    e.stopPropagation();
+    e.currentTarget.value = "";
+    fSearch = "";
+    render();
+  }
+});
+document.getElementById("mob-toggle").addEventListener("click", openSidebar);
+document.getElementById("sidebar-close").addEventListener("click", () => closeSidebar());
+document.getElementById("scrim").addEventListener("click", () => closeSidebar());
+document.getElementById("skip-list").addEventListener("click", () => {
+  if (isMobile()) openSidebar();
+});
+document.getElementById("submit-btn").addEventListener("click", openModal);
+document.getElementById("modal-close").addEventListener("click", closeModal);
+document.getElementById("btn-cancel").addEventListener("click", closeModal);
+document.getElementById("btn-done").addEventListener("click", closeModal);
+document.getElementById("btn-preview").addEventListener("click", () => previewPin());
+document.getElementById("geo-btn").addEventListener("click", geocode);
+document.getElementById("modal-overlay").addEventListener("click", (e) => {
+  if (e.target.id === "modal-overlay") closeModal();
+});
+
+document.addEventListener("keydown", (e) => {
+  const overlay = document.getElementById("modal-overlay");
+  const modalOpen = overlay.classList.contains("open");
+  if (e.key === "Tab" && modalOpen) {
+    const nodes = focusable(document.getElementById("modal"));
+    if (!nodes.length) return;
+    const first = nodes[0];
+    const last = nodes[nodes.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+    return;
+  }
+  if (e.key !== "Escape") return;
+  if (modalOpen) {
+    closeModal();
+    return;
+  }
+  if (isMobile() && document.getElementById("sidebar").classList.contains("open")) {
+    closeSidebar();
+    return;
+  }
+  if (document.querySelector(".leaflet-popup")) map.closePopup();
+});
+
+document.getElementById("submit-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!previewPin({ keepOpen: true })) return;
+  const btn = document.getElementById("btn-submit");
+  btn.disabled = true;
+  btn.textContent = "Submitting…";
+  try {
+    const formData = new FormData(e.currentTarget);
+    await fetch("/", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(formData).toString(),
+    });
+  } catch (_) {
+    // Local preview has no Netlify form endpoint. The pin still shows.
+  }
+  e.currentTarget.reset();
+  setGeoStatus("", "info");
+  btn.disabled = false;
+  btn.textContent = "Submit for review";
+  showSuccess();
+});
+
+mobileQuery.addEventListener("change", () => {
+  syncDrawer();
+  setTimeout(() => map.invalidateSize(), 60);
+});
+window.addEventListener("resize", () => map.invalidateSize());
+window.addEventListener("load", () => map.invalidateSize());
+
+updateStats();
+render();
+syncDrawer();
+</script>
+</body>
+</html>
